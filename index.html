@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!--
+      These defaults are what crawlers and link previews see before JavaScript runs.
+      scripts/postbuild.mjs rewrites them per route (/work/:slug) in the production build
+      and replaces %SITE_URL% with VITE_SITE_URL.
+    -->
+    <title data-seo>Balli — Websites for service businesses | Baljinder Singh, Web Developer</title>
+    <meta data-seo name="description" content="I design and build professional websites for landscapers, plumbers, electricians, roofers, cafés and other local businesses in Canada, the USA and Australia. Get a free homepage mockup before you pay anything." />
+    <link data-seo rel="canonical" href="%SITE_URL%/" />
+    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F1EDE4" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Balli — Web Developer" />
+    <meta data-seo property="og:title" content="I build websites that help local businesses win more customers" />
+    <meta data-seo property="og:description" content="Professional websites for service businesses. Free homepage mockup before you commit." />
+    <meta data-seo property="og:url" content="%SITE_URL%/" />
+    <meta data-seo property="og:image" content="%SITE_URL%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Balli — I build websites that help local businesses win more customers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta data-seo name="twitter:title" content="I build websites that help local businesses win more customers" />
+    <meta data-seo name="twitter:description" content="Professional websites for service businesses. Free homepage mockup before you commit." />
+    <meta data-seo name="twitter:image" content="%SITE_URL%/og.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Theme before first paint: saved choice → system preference → light (paper). Prevents flash. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('balli-theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json" id="ld-site">%JSON_LD%</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding:2rem;font-family:system-ui">This site works best with JavaScript enabled. You can email me directly at <a href="mailto:panjabicoder@gmail.com">panjabicoder@gmail.com</a>.</p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
