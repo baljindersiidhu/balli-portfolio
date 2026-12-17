@@ -1,15 +1,15 @@
+import Seo from '../components/layout/Seo'
+import About from '../components/sections/About'
 import Contact from '../components/sections/Contact'
 import FAQ from '../components/sections/FAQ'
 import Hero from '../components/sections/Hero'
 import MockupOffer from '../components/sections/MockupOffer'
 import Pricing from '../components/sections/Pricing'
 import Process from '../components/sections/Process'
-import SelectedWork from '../components/sections/SelectedWork'
 import Services from '../components/sections/Services'
 import Testimonials from '../components/sections/Testimonials'
-import TrustBar from '../components/sections/TrustBar'
-import WhyBalli from '../components/sections/WhyBalli'
-import Seo from '../components/layout/Seo'
+import Trust from '../components/sections/Trust'
+import Work from '../components/sections/Work'
 import { site } from '../data/site'
 
 export default function Home() {
@@ -17,11 +17,11 @@ export default function Home() {
     <>
       <Seo title={site.seo.title} description={site.seo.description} path="/" />
       <Hero />
-      <TrustBar />
-      <SelectedWork />
+      <Trust />
+      <Work />
       <MockupOffer />
       <Services />
-      <WhyBalli />
+      <About />
       <Process />
       <Pricing />
       <Testimonials />

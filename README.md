@@ -4,64 +4,46 @@ A website built to win clients for Baljinder Singh (Balli), a full-stack web dev
 
 - **Routes:** `/` (home), `/work/:slug` (one case study per project), anything else → 404
 - **All content lives in `src/data/`.** Components contain no copy about projects, prices or FAQs.
-- **Nothing is invented.** Missing facts show as gold `[ADD …]` tags in development and are hidden in production.
+- **Nothing is invented.** Missing facts show as `[ADD …]` tags in development and are hidden in production.
 
 ---
 
-## Design system — “Paper & Ink”
+## Design system — Astryx + Matcha theme
 
-Swiss/editorial: warm paper, ink, **one** accent. Square corners and hairline rules instead of cards and pills.
+The UI is built with **[Astryx](https://astryx.design)** (`@astryxdesign/core` v0.7), Meta's open-source React design system, using its built-in **Matcha** theme (`@astryxdesign/theme-matcha`): warm cream surfaces, deep matcha green, a handwritten display face (Playwrite) for headings and DM Sans for text. Light and dark modes come from the theme.
 
-| Token | Light (paper, default) | Dark (ink) | Used for |
-|---|---|---|---|
-| `--bg` | `#F1EDE4` | `#141311` | Page |
-| `--bg-2` | `#E8E2D6` | `#1C1B18` | Alternate bands (services, pricing) |
-| `--ink` / `--ink-2` | `#151512` / `#3B3934` | `#EEE9DF` / `#CFC9BD` | Text |
-| `--muted` | `#69655C` | `#9C968A` | Metadata |
-| `--accent` | `#D2421F` vermilion | `#EF5F3E` | Rules, marks, hover fills |
-| `--accent-ink` | `#B0361A` | `#F37A5D` | Accent as text (AA contrast) |
-| `--invert-*` | ink band on paper | paper band on ink | The free-mockup band |
+Rules followed (from `AGENTS.md`, written by `npx astryx init`):
+- Layout comes from Astryx components (`AppShell`, `TopNav`, `Section`, `VStack`/`HStack`, `Grid`) — no hand-made layout CSS.
+- Colours, radii and spacing come from the theme. There are no hex values in components.
+- Run `npx astryx doctor --built .` to check the setup.
 
-**Type:** Instrument Serif (voice: italics, numerals, prose), Geist Variable (structure: headlines, UI, body), Geist Mono (small uppercase metadata). All self-hosted via Fontsource; the above-the-fold files are preloaded. The scale is fluid (`clamp()`) and lives in `src/styles/globals.css`.
+| Section | Astryx pieces (template it follows) |
+|---|---|
+| Header + mobile drawer | `AppShell` + `TopNav` (AppShell Top Nav Only) |
+| Hero | `Grid`, `Heading`, `Button`, `AspectRatio` screenshots (Side Gallery) |
+| Selected work | `TabList` filters + `ClickableCard` grid (Classic Gallery) |
+| Free mockup offer | `Card variant="green"` |
+| Services / FAQ | `CollapsibleGroup` divided accordions |
+| Process | `Stepper` |
+| Pricing | three `Card`s + `Badge` |
+| Contact | `TextInput`, `Selector`, `TextArea`, `Banner` (Two-column Form) |
+| Case study | two columns + sticky facts card (Course Detail) |
+
+**Small local additions** (`src/styles/app.css`): fluid sizes for page titles (Matcha's fixed display size split words on phones), and the few utility classes the React Bits **RotatingText** in the hero needs now that Tailwind is gone.
 
 ## Tech stack
 
 | Purpose | Choice |
 |---|---|
 | App | React 19 + Vite 8, React Router 7 (case studies lazy-loaded and pre-fetched on idle) |
-| Styling | Tailwind CSS v4 + semantic CSS custom properties (one component set for both themes) |
-| Motion | Motion (`motion/react`), central config in `src/lib/animations.js` |
-| React Bits | RotatingText, ScrollVelocity, VariableProximity, Magnet (see below) |
-| Smooth scroll | Lenis, lazy-loaded, desktop + fine pointer only, off with reduced motion |
-| Icons | lucide-react (arrows only) |
+| UI | Astryx core + Matcha theme (StyleX under the hood) |
+| Animation | Astryx's built-in transitions; Motion only for React Bits RotatingText |
+| Icons | Astryx `Icon` with built-in glyphs + lucide-react for a few extras |
 | SEO | React 19 `<title>`/`<meta>` + build-time HTML per route (`scripts/postbuild.mjs`) |
 | Form | Formspree via `fetch`, honeypot spam protection |
+| Images | `scripts/image-variants.py` makes 320/640/960 px copies; `Media` serves them with `srcset` |
 
-GSAP was not added — nothing here needs more than Motion.
-
-### React Bits components (actually used)
-
-Installed from the **official React Bits registry** (`<Name>-JS-TW`) — the same files `npx shadcn@latest add https://reactbits.dev/r/<Name>-JS-TW` writes. Because `reactbits.dev`/`ui.shadcn.com` were not reachable from the build environment, `scripts/add-reactbits.mjs` downloads the registry JSON (reactbits.dev first, the React Bits GitHub repo as fallback) and writes the files unchanged into `src/components/reactbits/`. `components.json` is included, so on your own machine you can also use the shadcn CLI directly.
-
-| Component | Where | Configuration |
-|---|---|---|
-| **RotatingText** | Hero — “Websites for *landscapers / plumbers / electricians…*” | Character slide, 18 ms stagger, 2.2 s interval, Instrument Serif italic in accent; static first word with reduced motion |
-| **ScrollVelocity** | Trust band under the hero — industries (serif) and countries (sans), two rows in opposite directions | Base velocity 28, velocity mapping 0–4×; static line with reduced motion. Local change: removed default `drop-shadow` |
-| **VariableProximity** | Contact headline and the giant footer “Balli.” wordmark | Geist `wght` axis 380→800 (headline) / 560→900 (wordmark), gaussian falloff. Local change: removed its Google Fonts `@import`, uses self-hosted Geist |
-| **Magnet** | Primary “free mockup” buttons (hero, offer band) | Strength 5, max offset 12px; ignores touch and reduced motion |
-
-Each file starts with a header naming its source and any local change. They're excluded from lint (`.oxlintrc.json`) because they're vendored.
-
-### Motion language — “ink & mask”
-
-- **Page entrance:** nav drops in; a metadata strip staggers; the headline rises line by line out of masks; serif italic words animate per character; the Blossom print is uncovered by a clip-path wipe while the image settles from a slight zoom; the phone print follows.
-- **Scroll:** section headlines rise from masks; project prints clip-reveal; list rows (meta, services, pricing, why-points) rise in short staggers; the process line fills with scroll progress; hero phone has light parallax. **Body paragraphs are never hidden.**
-- **Projects:** image zoom on hover, accent underline sweeps under the title, and a vermilion “View case study” label follows the cursor (mouse only).
-- **Navigation:** header condenses after scrolling; a 2px accent rule slides (`layoutId`) to the active section; the mobile menu wipes down with clip-path and its serif links rise in.
-- **Services:** index rows expand in place (height animation); the plus folds into a minus.
-- **Buttons:** accent fill wipes up from the bottom; the arrow swaps (old exits right, new enters left).
-- **Routes:** the old page steps out in 0.2s; an ink panel lifts off the new page (first load excluded).
-- **Reduced motion:** Motion's `reducedMotion="user"`, React Bits components fall back to static text, Lenis isn't loaded, CSS transitions collapse.
+Changing the theme: `npx astryx theme add <name>` (e.g. `neutral`) writes `src/astryx-themes.js`; set `defaultThemeSlug` there.
 
 ## Getting started
 
@@ -132,17 +114,17 @@ How it behaves:
 
 Any field left `null` or `[]` is hidden in production. In dev it shows an `[ADD …]` tag.
 
-Tip: `npx @squoosh/cli --webp auto cover.png` (or any WebP exporter) keeps images small.
+Then run `python scripts/image-variants.py` (needs `pip install pillow`) so phones get smaller copies.
 
 ---
 
 ## How the main systems work
 
-**Theme.** A tiny inline script in `index.html` sets `data-theme` before first paint: saved choice → system preference → light (paper). No flash. `useTheme` toggles it, saves to `localStorage` (`balli-theme`) and follows live system changes until the visitor picks a theme. All colours are semantic CSS variables in `src/styles/globals.css` with two palettes (paper and ink are two designed palettes, not an inversion).
+**Theme.** A tiny inline script in `index.html` sets the colour scheme before first paint: saved choice → system preference. `useTheme` toggles it, saves to `localStorage` (`balli-theme`) and passes `mode` to Astryx's `<Theme>`; it follows live system changes until the visitor picks a mode.
 
-**Animation.** See “Motion language” above; all variants are in `src/lib/animations.js`.
+**Links.** Every Astryx `Link`, `Button`, `TopNavItem` and `ClickableCard` renders through `AppLink` (via `LinkProvider`): `/#section` scrolls on the home page (or goes home first), `/route` uses React Router, anything else is a normal link.
 
-**Smooth scroll.** Lenis loads after first paint, only on fine-pointer devices without reduced motion. All `#section` links go through `scrollToId()`, which uses Lenis or native scrolling, honours `scroll-padding-top` and moves focus to the target section for keyboard and screen-reader users.
+**Scrolling.** Native smooth scroll. `scrollToId()` moves focus to the target section for keyboard and screen-reader users; links in the mobile drawer wait for it to close first.
 
 **SEO.** Each page renders its own title, description, canonical and OG/Twitter tags. After build, `postbuild.mjs` writes `dist/work/<slug>/index.html` with those tags baked in, so link previews (WhatsApp, LinkedIn, iMessage) and crawlers see them without running JS. JSON-LD uses `ProfessionalService` + `Person` + `WebSite` (`src/lib/schema.js`) with only real facts: name, email, city, countries served, services. There is no street address, phone or registration. Case studies add `CreativeWork`.
 
@@ -152,19 +134,21 @@ Tip: `npx @squoosh/cli --webp auto cover.png` (or any WebP exporter) keeps image
 
 ```
 src/
+  App.jsx        Theme + LinkProvider + AppShell + routes
+  astryx-themes.js   generated by `npx astryx theme add` (Matcha)
   components/
-    layout/      Navbar, Footer, PageTransition, Seo
-    sections/    Hero, TrustBar, SelectedWork, MockupOffer, Services, WhyBalli,
-                 Process, Pricing, Testimonials, FAQ, Contact
-    ui/          Button (+ArrowSwap), MagneticButton, Mask, ThemeToggle,
-                 ProjectFeature, ProjectFilter, Accordion, ContactForm, Placeholder
-    reactbits/   RotatingText, ScrollVelocity, VariableProximity, Magnet  (official registry files)
-  data/          site, projects, services, process, pricing, testimonials, faq, navigation
+    layout/      SiteNav, SiteFooter, AppLink, Seo
+    sections/    Hero, Trust, Work, MockupOffer, Services, About, Process,
+                 Pricing, Testimonials, FAQ, Contact
+    ui/          PageSection, Media, CheckList, FactList, ContactForm
+    reactbits/   RotatingText (official React Bits registry file)
+  data/          site, projects, services, process, pricing, testimonials, faq, navigation, imageVariants.json
   hooks/         useTheme, useActiveSection, useReducedMotion, useHashNav
-  lib/           animations, scroll (Lenis), schema (JSON-LD), utils
+  lib/           scroll, schema (JSON-LD), utils
   pages/         Home, CaseStudy, NotFound
-  styles/        globals.css (tokens, type scale, components)
-scripts/postbuild.mjs, scripts/add-reactbits.mjs
+  styles/        app.css (small additions only)
+scripts/postbuild.mjs, scripts/image-variants.py
+AGENTS.md        Astryx rules for AI coding tools (from `npx astryx init`)
 docs/            DEPLOYMENT.md, BACKEND-PLAN.md, MISSING-CONTENT.md, QA-REPORT.md
 ```
 
@@ -172,4 +156,4 @@ See **docs/DEPLOYMENT.md** to go live, **docs/MISSING-CONTENT.md** for what to s
 
 ## Credits
 
-React Bits components © David Haz (DavidHDev/react-bits), MIT licence. Each file says where it came from and what (if anything) changed.
+Astryx © Meta Platforms, MIT licence. React Bits RotatingText © David Haz (DavidHDev/react-bits), MIT licence.

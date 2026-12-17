@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -32,15 +32,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Theme before first paint: saved choice → system preference → light (paper). Prevents flash. -->
+    <!-- Colour mode before first paint: saved choice → system preference. Prevents flash. -->
     <script>
       (function () {
         try {
           var saved = localStorage.getItem('balli-theme');
-          var theme = saved === 'light' || saved === 'dark'
+          var mode = saved === 'light' || saved === 'dark'
             ? saved
             : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = mode;
+          document.documentElement.dataset.mode = mode;
         } catch (e) {}
       })();
     </script>
@@ -48,7 +49,6 @@
     <script type="application/ld+json" id="ld-site">%JSON_LD%</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
     <div id="root"></div>
     <noscript>
       <p style="padding:2rem;font-family:system-ui">This site works best with JavaScript enabled. You can email me directly at <a href="mailto:panjabicoder@gmail.com">panjabicoder@gmail.com</a>.</p>

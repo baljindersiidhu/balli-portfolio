@@ -2,49 +2,52 @@ import { useCallback, useEffect, useState } from 'react'
 
 const KEY = 'balli-theme'
 
-const read = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+const systemPrefersDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches
+
+const readSaved = () => {
+  try {
+    const v = localStorage.getItem(KEY)
+    return v === 'light' || v === 'dark' ? v : null
+  } catch {
+    return null
+  }
+}
 
 /**
- * Theme state. The initial value is applied by an inline script in index.html
- * before first paint (saved choice → system preference → light), so there's no flash.
+ * Light / dark mode for the Astryx <Theme>. Saved choice → system preference.
+ * index.html sets `color-scheme` on <html> before first paint, so there's no flash.
  * Until the visitor chooses, the site follows system changes live.
  */
 export function useTheme() {
-  const [theme, setThemeState] = useState(read)
+  const [mode, setMode] = useState(() => readSaved() ?? (systemPrefersDark() ? 'dark' : 'light'))
 
-  const apply = useCallback((next, persist) => {
-    const root = document.documentElement
-    root.classList.add('theme-transition')
-    root.dataset.theme = next
-    setThemeState(next)
-    if (persist) {
-      try {
-        localStorage.setItem(KEY, next)
-      } catch {
-        /* storage unavailable (private mode) — theme still applies for this visit */
-      }
-    }
-    window.setTimeout(() => root.classList.remove('theme-transition'), 400)
-  }, [])
+  useEffect(() => {
+    document.documentElement.style.colorScheme = mode
+    document.documentElement.dataset.mode = mode
+  }, [mode])
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
     const onChange = (e) => {
-      let saved = null
-      try {
-        saved = localStorage.getItem(KEY)
-      } catch {
-        /* ignore */
-      }
-      if (!saved) apply(e.matches ? 'dark' : 'light', false)
+      if (!readSaved()) setMode(e.matches ? 'dark' : 'light')
     }
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
-  }, [apply])
+  }, [])
 
-  const toggle = useCallback(() => apply(read() === 'dark' ? 'light' : 'dark', true), [apply])
+  const toggle = useCallback(() => {
+    setMode((m) => {
+      const next = m === 'dark' ? 'light' : 'dark'
+      try {
+        localStorage.setItem(KEY, next)
+      } catch {
+        /* private mode: still applies for this visit */
+      }
+      return next
+    })
+  }, [])
 
-  return { theme, toggle }
+  return { mode, toggle }
 }
 
 export default useTheme

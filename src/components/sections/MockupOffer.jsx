@@ -1,46 +1,35 @@
-import { motion } from 'motion/react'
+import { Button } from '@astryxdesign/core/Button'
+import { Card } from '@astryxdesign/core/Card'
+import { Grid } from '@astryxdesign/core/Grid'
+import { HStack } from '@astryxdesign/core/HStack'
+import { Section } from '@astryxdesign/core/Section'
+import { Heading, Text } from '@astryxdesign/core/Text'
+import { VStack } from '@astryxdesign/core/VStack'
 import { site } from '../../data/site'
-import { EASE, viewport } from '../../lib/animations'
-import MagneticButton from '../ui/MagneticButton'
-import Mask from '../ui/Mask'
 
-/**
- * The free-mockup offer as an inverted, full-bleed band — the one place the
- * page flips to ink. Used on the home page and at the end of every case study.
- */
-export default function MockupOffer({ headingLevel = 'h2' }) {
+/** The free-mockup offer as one highlighted card — used on the home page and at the end of each case study. */
+export default function MockupOffer() {
   const o = site.mockupOffer
   return (
-    <aside aria-label={o.label} className="bg-invert text-invert-ink">
-      <div className="container-x grid grid-cols-12 gap-x-[var(--gutter)] gap-y-10 py-20 md:py-28">
-        <div className="col-span-12 min-w-0 lg:col-span-8 xl:col-span-9">
-          <p className="mb-8 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-invert-muted">
-            <span className="mr-2 inline-block size-1.5 bg-accent align-middle" aria-hidden="true" />
-            {o.label} — no payment, no obligation
-          </p>
-          <Mask
-            as={headingLevel}
-            className="t-display"
-            lines={[[{ text: 'See your new homepage' }], [{ text: 'before you spend ' }, { text: 'a cent.', italic: true }]]}
-          />
-        </div>
-        <motion.div
-          className="col-span-12 grid min-w-0 content-end gap-8 lg:col-span-4 xl:col-span-3"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewport}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
-        >
-          <p className="text-[1.02rem] leading-relaxed text-invert-muted">{o.body}</p>
-          <MagneticButton
-            href="#contact"
-            className="w-full !bg-invert-ink !text-invert hover:!text-white"
-            magnet={{ style: { display: 'block' } }}
-          >
-            {o.cta}
-          </MagneticButton>
-        </motion.div>
-      </div>
-    </aside>
+    <VStack as="aside" aria-label={o.label}>
+      <Section variant="transparent" paddingBlock={6} paddingInline={6}>
+        <Card variant="green" padding={8} maxWidth={1200} style={{ marginInline: 'auto', width: '100%' }}>
+          <Grid columns={{ minWidth: 300, max: 2 }} gap={6} align="center">
+            <VStack gap={2}>
+              <Text type="label">{o.label} · No payment, no obligation</Text>
+              <Heading level={2} type="display-2">
+                {o.title}
+              </Heading>
+              <Text type="large" color="secondary">
+                {o.body}
+              </Text>
+            </VStack>
+            <HStack hAlign="end" wrap="wrap" gap={3}>
+              <Button label={o.cta} variant="primary" size="lg" href="/#contact" />
+            </HStack>
+          </Grid>
+        </Card>
+      </Section>
+    </VStack>
   )
 }

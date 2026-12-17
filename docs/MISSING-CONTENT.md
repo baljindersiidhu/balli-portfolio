@@ -1,12 +1,12 @@
 # Missing content checklist
 
-Run `npm run dev`. Every gold `[ADD …]` or `[CONFIRM …]` tag on the page is something below. `npm run check:placeholders` lists them in the data files.
+Run `npm run dev`. Every `[ADD …]` or `[CONFIRM …]` tag on the page is something below. `npm run check:placeholders` lists them in the data files.
 
 ## Must have before launch
 
 - [ ] **Formspree endpoint** → `VITE_FORMSPREE_ENDPOINT` (see README → Contact form). Send a real test message.
 - [ ] **Domain** → `VITE_SITE_URL`
-- [ ] **Higher-resolution screenshots** (biggest remaining visual upgrade). Real screenshots of the live sites are already in `public/projects/` — captured from blossomlandscaping.ca and hiampere.ca — but most desktop ones are only 800 px wide. Replace with 1600–2400 px wide WebP files (same names) and update `width`/`height` in `src/data/projects.js`:
+- [ ] **Higher-resolution screenshots** (biggest remaining visual upgrade). Real screenshots of the live sites are already in `public/projects/` — captured from blossomlandscaping.ca and hiampere.ca — but most desktop ones are only 800 px wide. Replace with 1600–2400 px wide WebP files (same names) update `width`/`height` in `src/data/projects.js`, then run `python scripts/image-variants.py`:
   - [ ] Blossom Landscaping: `before-after`, `services`, `process`, `detail-*` (cover is already 1600 px)
   - [ ] Hi-Ampere Electrical: `cover.webp` (desktop) + 2–4 gallery shots
   - [ ] Shop With Balli: `cover.webp`, `mobile.webp`, gallery — until then it shows as a text-only entry

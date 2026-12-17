@@ -1,0 +1,54 @@
+/* App-level basics only. All component styling comes from Astryx + the Matcha theme. */
+:where(html:not([data-theme])) {
+  color-scheme: light;
+}
+html[data-mode='dark'] {
+  color-scheme: dark;
+}
+html {
+  scroll-padding-top: 5rem;
+}
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-element);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* React Bits RotatingText ships Tailwind utility class names; Tailwind is gone, so
+   define just the handful it uses (scoped to the component's wrapper). */
+.hero-rotating { display: inline-flex; overflow: hidden; color: var(--color-accent); font-weight: 600; }
+.hero-rotating .flex { display: flex; }
+.hero-rotating .flex-wrap { flex-wrap: wrap; }
+.hero-rotating .flex-col { flex-direction: column; }
+.hero-rotating .w-full { width: 100%; }
+.hero-rotating .relative { position: relative; }
+.hero-rotating .inline-flex { display: inline-flex; }
+.hero-rotating .inline-block { display: inline-block; }
+.hero-rotating .shrink-0 { flex-shrink: 0; }
+.hero-rotating .whitespace-pre { white-space: pre; }
+.hero-rotating .whitespace-pre-wrap { white-space: pre-wrap; }
+.hero-rotating .sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Fluid display headings. Astryx display sizes are fixed; Matcha's script face at
+   61px broke words on phones ("businesse/s"), so scale page titles with the viewport. */
+h1.astryx-heading {
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 3.8rem);
+  line-height: 1.22;
+  overflow-wrap: normal;
+}
+h2.astryx-heading[id$='-title'] {
+  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.06rem);
+  line-height: 1.22;
+  overflow-wrap: normal;
+}

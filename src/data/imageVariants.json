@@ -1,0 +1,100 @@
+{
+ "/projects/blossom-landscaping/detail-cta.webp": [
+  [
+   "/projects/blossom-landscaping/detail-cta-w320.webp",
+   320
+  ],
+  [
+   "/projects/blossom-landscaping/detail-cta.webp",
+   800
+  ]
+ ],
+ "/projects/blossom-landscaping/cover.webp": [
+  [
+   "/projects/blossom-landscaping/cover-w320.webp",
+   320
+  ],
+  [
+   "/projects/blossom-landscaping/cover-w640.webp",
+   640
+  ],
+  [
+   "/projects/blossom-landscaping/cover-w960.webp",
+   960
+  ],
+  [
+   "/projects/blossom-landscaping/cover.webp",
+   1600
+  ]
+ ],
+ "/projects/blossom-landscaping/detail-headline.webp": [
+  [
+   "/projects/blossom-landscaping/detail-headline-w320.webp",
+   320
+  ],
+  [
+   "/projects/blossom-landscaping/detail-headline.webp",
+   800
+  ]
+ ],
+ "/projects/blossom-landscaping/process.webp": [
+  [
+   "/projects/blossom-landscaping/process-w320.webp",
+   320
+  ],
+  [
+   "/projects/blossom-landscaping/process.webp",
+   800
+  ]
+ ],
+ "/projects/blossom-landscaping/services.webp": [
+  [
+   "/projects/blossom-landscaping/services-w320.webp",
+   320
+  ],
+  [
+   "/projects/blossom-landscaping/services.webp",
+   800
+  ]
+ ],
+ "/projects/blossom-landscaping/mobile.webp": [
+  [
+   "/projects/blossom-landscaping/mobile-w320.webp",
+   320
+  ],
+  [
+   "/projects/blossom-landscaping/mobile.webp",
+   585
+  ]
+ ],
+ "/projects/blossom-landscaping/before-after.webp": [
+  [
+   "/projects/blossom-landscaping/before-after-w320.webp",
+   320
+  ],
+  [
+   "/projects/blossom-landscaping/before-after.webp",
+   800
+  ]
+ ],
+ "/projects/hi-ampere-electrical/cover.webp": [
+  [
+   "/projects/hi-ampere-electrical/cover-w320.webp",
+   320
+  ],
+  [
+   "/projects/hi-ampere-electrical/cover.webp",
+   800
+  ]
+ ],
+ "/projects/hi-ampere-electrical/mobile.webp": [
+  [
+   "/projects/hi-ampere-electrical/mobile-w320.webp",
+   320
+  ],
+  [
+   "/projects/hi-ampere-electrical/mobile.webp",
+   585
+  ]
+ ]
+}

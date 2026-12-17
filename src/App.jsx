@@ -1,11 +1,15 @@
-import { AnimatePresence, MotionConfig } from 'motion/react'
+import { AppShell } from '@astryxdesign/core/AppShell'
+import { LinkProvider } from '@astryxdesign/core/Link'
+import { Theme } from '@astryxdesign/core/theme'
 import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
-import Footer from './components/layout/Footer'
-import Navbar from './components/layout/Navbar'
-import PageTransition from './components/layout/PageTransition'
+import { defaultThemeSlug, themes } from './astryx-themes'
+import AppLink from './components/layout/AppLink'
+import SiteFooter from './components/layout/SiteFooter'
+import SiteNav from './components/layout/SiteNav'
+import { useTheme } from './hooks/useTheme'
+import { scrollToId, scrollToTop } from './lib/scroll'
 import Home from './pages/Home'
-import { initSmoothScroll, scrollToId, scrollToTop } from './lib/scroll'
 
 // Case studies and 404 are split into their own chunks.
 const CaseStudy = lazy(() => import('./pages/CaseStudy'))
@@ -15,7 +19,6 @@ function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) {
-      // wait for the incoming page to mount before scrolling to the section
       const id = hash.slice(1)
       let tries = 0
       const attempt = () => {
@@ -31,59 +34,42 @@ function ScrollManager() {
 }
 
 export default function App() {
-  const location = useLocation()
+  const { mode, toggle } = useTheme()
 
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
-    // Lenis is loaded after first paint and only on fine-pointer, motion-OK devices.
-    const idle = () => {
-      initSmoothScroll()
-      // warm the case-study chunk so route changes never wait on the network
-      import('./pages/CaseStudy')
-    }
-    const id = window.requestIdleCallback ? window.requestIdleCallback(idle) : window.setTimeout(idle, 300)
+    const warm = () => import('./pages/CaseStudy')
+    const id = window.requestIdleCallback ? window.requestIdleCallback(warm) : window.setTimeout(warm, 300)
     return () => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : clearTimeout(id))
   }, [])
 
   return (
-    <MotionConfig reducedMotion="user">
-      <ScrollManager />
-      <Navbar />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <AnimatePresence mode="wait" initial={false}>
-          <Routes location={location} key={location.pathname}>
-            <Route
-              path="/"
-              element={
-                <PageTransition>
-                  <Home />
-                </PageTransition>
-              }
-            />
+    <Theme theme={themes[defaultThemeSlug]} mode={mode}>
+      <LinkProvider component={AppLink}>
+        <ScrollManager />
+        <AppShell height="auto" variant="surface" topNav={<SiteNav mode={mode} onToggleMode={toggle} />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
             <Route
               path="/work/:slug"
               element={
-                <Suspense fallback={<div className="min-h-screen" />}>
-                  <PageTransition>
-                    <CaseStudy />
-                  </PageTransition>
+                <Suspense fallback={null}>
+                  <CaseStudy />
                 </Suspense>
               }
             />
             <Route
               path="*"
               element={
-                <Suspense fallback={<div className="min-h-screen" />}>
-                  <PageTransition>
-                    <NotFound />
-                  </PageTransition>
+                <Suspense fallback={null}>
+                  <NotFound />
                 </Suspense>
               }
             />
           </Routes>
-        </AnimatePresence>
-      </main>
-      <Footer />
-    </MotionConfig>
+        </AppShell>
+        <SiteFooter />
+      </LinkProvider>
+    </Theme>
   )
 }

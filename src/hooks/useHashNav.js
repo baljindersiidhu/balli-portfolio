@@ -9,7 +9,11 @@ export function useHashNav() {
     const id = hash.replace(/^\/?#/, '')
     if (location.pathname === '/') {
       e?.preventDefault()
-      scrollToId(id)
+      // From the mobile drawer (a modal <dialog>), wait for it to close and
+      // release its scroll lock / focus return before scrolling.
+      const inDrawer = e?.currentTarget?.closest?.('dialog')
+      if (inDrawer) setTimeout(() => scrollToId(id), 350)
+      else scrollToId(id)
     } else {
       e?.preventDefault()
       navigate(`/#${id}`)
