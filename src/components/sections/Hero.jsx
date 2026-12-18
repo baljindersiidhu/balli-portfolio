@@ -11,6 +11,7 @@ import { site } from '../../data/site'
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
 import RotatingText from '../reactbits/RotatingText'
 import Media from '../ui/Media'
+import HeroSpiral from './HeroSpiral'
 
 const blossom = projects.find((p) => p.slug === 'blossom-landscaping')
 const hiAmpere = projects.find((p) => p.slug === 'hi-ampere-electrical')
@@ -35,7 +36,8 @@ export default function Hero() {
   const h = site.hero
   const reduce = usePrefersReducedMotion()
   return (
-    <VStack as="section" aria-labelledby="hero-title">
+    <VStack as="section" aria-labelledby="hero-title" style={{ position: 'relative', overflow: 'hidden', isolation: 'isolate' }}>
+      <HeroSpiral />
       <Section variant="transparent" paddingBlock={10} paddingInline={6}>
         <Grid columns={{ minWidth: 360, max: 2, repeat: 'fit' }} gap={8} align="center" maxWidth={1200} style={{ marginInline: 'auto' }}>
           <VStack gap={6} vAlign="center">

@@ -64,3 +64,15 @@ h2.astryx-heading[id$='-title'] {
   line-height: 1.08;
   overflow-wrap: normal;
 }
+
+/* Hero backdrop (React Bits LineSpiral). The spiral's centre sits behind the
+   screenshot collage on wide screens and behind the whole hero on phones. */
+.hero-spiral {
+  position: absolute;
+  inset: -10% -25% -10% 35%;
+  z-index: -1;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .hero-spiral { inset: 30% -30% -10% -30%; }
+}
