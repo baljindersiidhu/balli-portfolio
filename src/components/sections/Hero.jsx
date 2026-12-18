@@ -46,7 +46,7 @@ export default function Hero() {
               <Heading level={1} type="display-1" id="hero-title">
                 I build websites that help local businesses win more customers.
               </Heading>
-              <Text type="large" color="secondary">
+              <Text type="large" color="secondary" weight="normal">
                 {h.intro}
               </Text>
               <Text type="large" weight="semibold">

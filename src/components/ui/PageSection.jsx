@@ -23,7 +23,7 @@ export default function PageSection({ id, eyebrow, title, intro, variant = 'tran
                 {title}
               </Heading>
               {intro && (
-                <Text type="large" color="secondary">
+                <Text type="large" color="secondary" weight="normal">
                   {intro}
                 </Text>
               )}

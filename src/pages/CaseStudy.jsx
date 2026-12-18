@@ -120,7 +120,7 @@ export default function CaseStudy() {
               {project.title}
             </Heading>
             <VStack maxWidth={720}>
-              <Text type="large" color="secondary">
+              <Text type="large" color="secondary" weight="normal">
                 {description}
               </Text>
             </VStack>

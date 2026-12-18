@@ -23,7 +23,7 @@ export default function Contact() {
             <Heading level={2} type="display-1" id="contact-title">
               {c.headline}
             </Heading>
-            <Text type="large" color="secondary">
+            <Text type="large" color="secondary" weight="normal">
               {c.body}
             </Text>
             {c.responseNote ? (

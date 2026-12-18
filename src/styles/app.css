@@ -1,3 +1,15 @@
+/* Typography override. Matcha's handwritten heading face (Playwrite) was hard to
+   read, so headings use Bricolage Grotesque (self-hosted) and body text stays DM Sans.
+   Unlayered CSS beats the theme's @layer rules, so these variables win. */
+[data-astryx-theme] {
+  --font-family-heading: 'Bricolage Grotesque Variable', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+:where([data-astryx-theme]) :is(h1, h2, h3, h4, h5, h6, [data-type^='display']) {
+  font-family: var(--font-family-heading);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
 /* App-level basics only. All component styling comes from Astryx + the Matcha theme. */
 :where(html:not([data-theme])) {
   color-scheme: light;
@@ -44,11 +56,11 @@ html {
    61px broke words on phones ("businesse/s"), so scale page titles with the viewport. */
 h1.astryx-heading {
   font-size: clamp(2.5rem, 1.6rem + 3.6vw, 3.8rem);
-  line-height: 1.22;
+  line-height: 1.08;
   overflow-wrap: normal;
 }
 h2.astryx-heading[id$='-title'] {
   font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.06rem);
-  line-height: 1.22;
+  line-height: 1.08;
   overflow-wrap: normal;
 }

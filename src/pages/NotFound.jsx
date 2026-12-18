@@ -18,7 +18,7 @@ export default function NotFound() {
         <Heading level={1} type="display-1">
           This page has moved — or never existed.
         </Heading>
-        <Text type="large" color="secondary">
+        <Text type="large" color="secondary" weight="normal">
           The link may be old or mistyped. Here’s where you can go instead:
         </Text>
         <HStack gap={3} wrap="wrap">

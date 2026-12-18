@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import '@astryxdesign/core/reset.css'
 import '@astryxdesign/core/astryx.css'
+import '@fontsource-variable/bricolage-grotesque/index.css'
 import './styles/app.css'
 import App from './App'
 

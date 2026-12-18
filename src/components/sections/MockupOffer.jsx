@@ -20,7 +20,7 @@ export default function MockupOffer() {
               <Heading level={2} type="display-2">
                 {o.title}
               </Heading>
-              <Text type="large" color="secondary">
+              <Text type="large" color="secondary" weight="normal">
                 {o.body}
               </Text>
             </VStack>

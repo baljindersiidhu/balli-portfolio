@@ -10,7 +10,7 @@ A website built to win clients for Baljinder Singh (Balli), a full-stack web dev
 
 ## Design system — Astryx + Matcha theme
 
-The UI is built with **[Astryx](https://astryx.design)** (`@astryxdesign/core` v0.7), Meta's open-source React design system, using its built-in **Matcha** theme (`@astryxdesign/theme-matcha`): warm cream surfaces, deep matcha green, a handwritten display face (Playwrite) for headings and DM Sans for text. Light and dark modes come from the theme.
+The UI is built with **[Astryx](https://astryx.design)** (`@astryxdesign/core` v0.7), Meta's open-source React design system, using its built-in **Matcha** theme (`@astryxdesign/theme-matcha`): warm cream surfaces, deep matcha green, a Bricolage Grotesque for headings (replacing the theme’s handwritten Playwrite face, which was hard to read) and DM Sans for text. Light and dark modes come from the theme.
 
 Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 - Layout comes from Astryx components (`AppShell`, `TopNav`, `Section`, `VStack`/`HStack`, `Grid`) — no hand-made layout CSS.
