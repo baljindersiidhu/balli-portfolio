@@ -95,3 +95,16 @@ h2.astryx-heading[id$='-title'] {
     mask-image: linear-gradient(to bottom, transparent, #000 25%);
   }
 }
+
+/* Footer floor (React Bits AcidSquares): a band under the footer text that fades
+   out upward, so links and the copyright line stay on a plain background. */
+footer { background: var(--color-background-muted); }
+.footer-floor {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: calc(clamp(12rem, 22vw, 18rem) + 3rem);
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%);
+}

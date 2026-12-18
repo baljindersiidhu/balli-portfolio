@@ -8,6 +8,7 @@ import { VStack } from '@astryxdesign/core/VStack'
 import { contactNav, navigation } from '../../data/navigation'
 import { site } from '../../data/site'
 import { SHOW_PLACEHOLDERS } from '../../lib/utils'
+import FooterFloor from './FooterFloor'
 
 const YEAR = new Date().getFullYear()
 
@@ -17,8 +18,9 @@ export default function SiteFooter() {
     { label: 'LinkedIn', href: site.social.linkedin },
   ]
   return (
-    <VStack as="footer">
-    <Section variant="muted" dividers={['top']} paddingBlock={10} paddingInline={6}>
+    <VStack as="footer" style={{ position: 'relative', overflow: 'hidden', isolation: 'isolate' }}>
+    <FooterFloor />
+    <Section variant="transparent" dividers={['top']} paddingBlock={10} paddingInline={6} style={{ paddingBottom: 'clamp(12rem, 22vw, 18rem)' }}>
       <VStack gap={8} maxWidth={1200} width="100%" style={{ marginInline: 'auto' }}>
         <Grid columns={{ minWidth: 220, max: 3 }} gap={8}>
           <VStack gap={2}>

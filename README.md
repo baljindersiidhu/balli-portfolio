@@ -33,6 +33,8 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 
 **Free-mockup card.** `OfferASCII.jsx` adds React Bits GradientASCII ("eclipse" shape) behind the call-to-action button, with the same rules: loaded when idle, decorative only, frozen for reduced motion, skipped without WebGL2. Mouse movement scrambles the characters; a click sends a wave.
 
+**Footer floor.** `src/components/layout/FooterFloor.jsx` adds React Bits AcidSquares as a band of cushioned tiles under the footer text (same rules again). Tiles dip under the cursor and ripple on click; `color` matches the footer background so the gaps show the page.
+
 **Small local additions** (`src/styles/app.css`): fluid sizes for page titles (Matcha's fixed display size split words on phones), and the few utility classes the React Bits **RotatingText** in the hero needs now that Tailwind is gone.
 
 ## Tech stack
@@ -41,7 +43,7 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 |---|---|
 | App | React 19 + Vite 8, React Router 7 (case studies lazy-loaded and pre-fetched on idle) |
 | UI | Astryx core + Matcha theme (StyleX under the hood) |
-| Animation | Astryx's built-in transitions; React Bits **LineSpiral** (WebGL hero backdrop), **GradientASCII** (character ring around the free-mockup button) and **RotatingText** (uses Motion) |
+| Animation | Astryx's built-in transitions; React Bits **LineSpiral** (WebGL hero backdrop), **GradientASCII** (character ring around the free-mockup button), **AcidSquares** (3D tiled floor under the footer) and **RotatingText** (uses Motion) |
 | Icons | Astryx `Icon` with built-in glyphs + lucide-react for a few extras |
 | SEO | React 19 `<title>`/`<meta>` + build-time HTML per route (`scripts/postbuild.mjs`) |
 | Form | Formspree via `fetch`, honeypot spam protection |
@@ -160,4 +162,4 @@ See **docs/DEPLOYMENT.md** to go live, **docs/MISSING-CONTENT.md** for what to s
 
 ## Credits
 
-Astryx © Meta Platforms, MIT licence. React Bits LineSpiral, GradientASCII and RotatingText © David Haz (DavidHDev/react-bits), MIT licence.
+Astryx © Meta Platforms, MIT licence. React Bits LineSpiral, GradientASCII, AcidSquares and RotatingText © David Haz (DavidHDev/react-bits), MIT licence.
