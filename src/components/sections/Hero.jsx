@@ -4,7 +4,7 @@ import { Divider } from '@astryxdesign/core/Divider'
 import { Grid } from '@astryxdesign/core/Grid'
 import { HStack } from '@astryxdesign/core/HStack'
 import { Section } from '@astryxdesign/core/Section'
-import { Heading, Text } from '@astryxdesign/core/Text'
+import { Text } from '@astryxdesign/core/Text'
 import { VStack } from '@astryxdesign/core/VStack'
 import { projects } from '../../data/projects'
 import { site } from '../../data/site'
@@ -12,7 +12,10 @@ import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
 import RotatingText from '../reactbits/RotatingText'
 import HeroSpiral from './HeroSpiral'
 import HeroWall from './HeroWall'
+import MaskedHeading from '../reactbits/MaskedHeading'
+import { useColorMode } from '../../hooks/useDecor'
 
+const HEADLINE = 'I build websites that help local businesses win more customers.'
 const liveClientSites = projects.filter((p) => p.kind === 'Client project' && p.status === 'live').length
 
 /** True facts only — no invented numbers. */
@@ -33,6 +36,7 @@ function Fact({ value, label }) {
 export default function Hero() {
   const h = site.hero
   const reduce = usePrefersReducedMotion()
+  const dark = useColorMode() === 'dark'
   return (
     <VStack as="section" aria-labelledby="hero-title" style={{ position: 'relative', overflow: 'hidden', isolation: 'isolate' }}>
       <HeroSpiral />
@@ -43,9 +47,36 @@ export default function Hero() {
               <Text type="label" color="accent">
                 {site.name} — independent web developer
               </Text>
-              <Heading level={1} type="display-1" id="hero-title">
-                I build websites that help local businesses win more customers.
-              </Heading>
+              {/* The real heading is plain text (for search engines and screen readers);
+                  the masked letters right after it are decoration only. */}
+              <h1 id="hero-title" className="hero-title">
+                <VisuallyHidden>{HEADLINE}</VisuallyHidden>
+              </h1>
+              <MaskedHeading
+                tag="span"
+                aria-hidden="true"
+                className="hero-masked"
+                text={HEADLINE}
+                mediaType="image"
+                src="/hero/heading-texture.webp"
+                align="left"
+                weight={700}
+                tracking={-0.035}
+                lineHeight={1.04}
+                textScale={window.innerWidth < 760 ? 0.13 : 0.112}
+                fillScale={1.3}
+                parallax={30}
+                drift={16}
+                hoverZoom={0.06}
+                brightness={dark ? 1.6 : 0.9}
+                saturation={1.1}
+                outline
+                outlineWidth={dark ? 1.2 : 1}
+                reveal="rise"
+                trigger="mount"
+                duration={1.1}
+                stagger={0.07}
+              />
               <Text type="large" color="secondary" weight="normal">
                 {h.intro}
               </Text>
@@ -61,8 +92,10 @@ export default function Hero() {
                     <RotatingText
                       texts={h.rotating}
                       splitBy="characters"
-                      staggerDuration={0.02}
-                      rotationInterval={2200}
+                      staggerDuration={0.015}
+                      rotationInterval={2600}
+                      transition={{ type: 'spring', damping: 28, stiffness: 420 }}
+                      animatePresenceMode="popLayout"
                       mainClassName="hero-rotating"
                     />
                   )}

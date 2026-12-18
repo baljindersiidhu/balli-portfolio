@@ -20,7 +20,7 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 | Section | Astryx pieces (template it follows) |
 |---|---|
 | Header + mobile drawer | `AppShell` + `TopNav` (AppShell Top Nav Only) |
-| Hero | `Grid`, `Heading`, `Button` + React Bits DriftWall of real client screenshots (Side Gallery) |
+| Hero | React Bits MaskedHeading headline + DriftWall of real client screenshots, Astryx `Grid`/`Button` (Side Gallery) |
 | Selected work | `TabList` filters + `ClickableCard` grid (Classic Gallery) |
 | Free mockup offer | `Card variant="green"` |
 | Services / FAQ | `CollapsibleGroup` divided accordions |
@@ -28,6 +28,8 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 | Pricing | three `Card`s + `Badge` |
 | Contact | `TextInput`, `Selector`, `TextArea`, `Banner` (Two-column Form) |
 | Case study | two columns + sticky facts card (Course Detail) |
+
+**Hero headline.** The headline is React Bits **MaskedHeading** (needs `gsap`): real photos from the Blossom Landscaping site (`public/hero/heading-texture.webp`) show through the letters, drift slowly and follow the mouse, with an outline so every letter stays readable. The real `<h1>` holds the same sentence as plain text for search engines and screen readers; the masked letters next to it are decoration (`aria-hidden`), because the effect splits text into SVG letters that would otherwise read as “Ibuildwebsites…”.
 
 **Hero DriftWall.** `src/components/sections/HeroWall.jsx` shows React Bits DriftWall: a tilted 3D wall of real screenshots from Blossom Landscaping and Hi-Ampere Electrical, columns drifting in opposite directions. Hovering lifts a tile into full colour; clicking opens that case study in the same tab. Tile images are small 3:2 crops in `public/projects/tiles/` (about 110 KB in total). Local change to the component: its tile links are taken out of the keyboard tab order, because the wall repeats each tile many times and the same projects are linked in “Selected work”. The wall is hidden from screen readers for the same reason.
 
@@ -45,7 +47,7 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 |---|---|
 | App | React 19 + Vite 8, React Router 7 (case studies lazy-loaded and pre-fetched on idle) |
 | UI | Astryx core + Matcha theme (StyleX under the hood) |
-| Animation | Astryx's built-in transitions; React Bits **LineSpiral** (WebGL hero backdrop), **GradientASCII** (character ring around the free-mockup button), **AcidSquares** (3D tiled floor under the footer) and **RotatingText** (uses Motion) |
+| Animation | Astryx's built-in transitions; GSAP (only for MaskedHeading); React Bits **LineSpiral** (WebGL hero backdrop), **GradientASCII** (character ring around the free-mockup button), **AcidSquares** (3D tiled floor under the footer) and **RotatingText** (uses Motion) |
 | Icons | Astryx `Icon` with built-in glyphs + lucide-react for a few extras |
 | SEO | React 19 `<title>`/`<meta>` + build-time HTML per route (`scripts/postbuild.mjs`) |
 | Form | Formspree via `fetch`, honeypot spam protection |
@@ -164,4 +166,4 @@ See **docs/DEPLOYMENT.md** to go live, **docs/MISSING-CONTENT.md** for what to s
 
 ## Credits
 
-Astryx © Meta Platforms, MIT licence. React Bits DriftWall, LineSpiral, GradientASCII, AcidSquares and RotatingText © David Haz (DavidHDev/react-bits), MIT licence.
+Astryx © Meta Platforms, MIT licence. React Bits MaskedHeading, DriftWall, LineSpiral, GradientASCII, AcidSquares and RotatingText © David Haz (DavidHDev/react-bits), MIT licence.

@@ -129,3 +129,14 @@ footer { background: var(--color-background-muted); }
     mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 85%, transparent);
   }
 }
+
+/* Hero headline (React Bits MaskedHeading): real project photos show through the
+   letters. It sizes itself from its width; these give it the heading face and an
+   outline colour that keeps each letter readable on light and dark pages. */
+.hero-title { margin: 0; }
+.hero-masked {
+  display: block;
+  font-family: var(--font-family-heading);
+  color: var(--color-text-primary);
+  font-optical-sizing: auto;
+}
