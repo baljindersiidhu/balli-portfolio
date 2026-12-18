@@ -76,3 +76,22 @@ h2.astryx-heading[id$='-title'] {
 @media (max-width: 760px) {
   .hero-spiral { inset: 30% -30% -10% -30%; }
 }
+
+/* Free-mockup card backdrop (React Bits GradientASCII). The ring of characters
+   frames the CTA on the right; on phones it sits under the stacked button. */
+.offer-ascii {
+  position: absolute;
+  inset: 0 0 0 48%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
+  mask-image: linear-gradient(to right, transparent, #000 22%);
+}
+@media (max-width: 760px) {
+  .offer-ascii {
+    inset: auto 0 0 0;
+    height: 300px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%);
+    mask-image: linear-gradient(to bottom, transparent, #000 25%);
+  }
+}

@@ -1,42 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense } from 'react'
+import { hasWebGL2, useColorMode, useIdle } from '../../hooks/useDecor'
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
 
 const LineSpiral = lazy(() => import('../reactbits/LineSpiral'))
-
-/** Follow the site's light/dark mode (set on <html data-mode> by useTheme). */
-function useMode() {
-  const read = () => (document.documentElement.dataset.mode === 'dark' ? 'dark' : 'light')
-  const [mode, setMode] = useState(read)
-  useEffect(() => {
-    const mo = new MutationObserver(() => setMode(read()))
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] })
-    return () => mo.disconnect()
-  }, [])
-  return mode
-}
-
-/** Load the WebGL effect only after the page is idle, so it never delays the first paint. */
-function useIdle() {
-  const [ready, setReady] = useState(false)
-  useEffect(() => {
-    const go = () => setReady(true)
-    if ('requestIdleCallback' in window) {
-      const id = requestIdleCallback(go, { timeout: 1500 })
-      return () => cancelIdleCallback(id)
-    }
-    const id = setTimeout(go, 600)
-    return () => clearTimeout(id)
-  }, [])
-  return ready
-}
-
-const supportsWebGL2 = () => {
-  try {
-    return Boolean(document.createElement('canvas').getContext('webgl2'))
-  } catch {
-    return false
-  }
-}
 
 /**
  * React Bits LineSpiral as a decorative hero backdrop in Matcha greens.
@@ -44,11 +10,10 @@ const supportsWebGL2 = () => {
  * frozen for reduced-motion visitors, skipped where WebGL2 isn't available.
  */
 export default function HeroSpiral() {
-  const mode = useMode()
+  const mode = useColorMode()
   const idle = useIdle()
   const reduce = usePrefersReducedMotion()
-  const [ok] = useState(supportsWebGL2)
-  if (!idle || !ok) return null
+  if (!idle || !hasWebGL2()) return null
   const dark = mode === 'dark'
   return (
     <div className="hero-spiral" aria-hidden="true">
