@@ -6,6 +6,8 @@ from PIL import Image
 
 manifest = {}
 for root, _, files in os.walk('public/projects'):
+    if root.endswith('tiles'):
+        continue  # hero wall tiles are already small
     for f in files:
         if not f.endswith('.webp') or '-w' in f:
             continue

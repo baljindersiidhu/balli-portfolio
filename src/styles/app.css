@@ -74,7 +74,7 @@ h2.astryx-heading[id$='-title'] {
   pointer-events: none;
 }
 @media (max-width: 760px) {
-  .hero-spiral { inset: 30% -30% -10% -30%; }
+  .hero-spiral { inset: auto -30% 0 -30%; height: 460px; } /* behind the wall, clear of the copy */
 }
 
 /* Free-mockup card backdrop (React Bits GradientASCII). The ring of characters
@@ -107,4 +107,25 @@ footer { background: var(--color-background-muted); }
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
   mask-image: linear-gradient(to bottom, transparent, #000 30%);
+}
+
+/* Hero DriftWall (React Bits): the wall bleeds off the right edge of the page on
+   wide screens; on phones it sits under the copy as a shorter band. */
+.hero-wall {
+  height: clamp(460px, 44vw, 640px);
+  margin-inline-end: calc(-1 * max(1.5rem, (100vw - 1200px) / 2));
+  min-width: 0;
+  /* soften the left and bottom/top edges so the wall melts into the page */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 760px) {
+  .hero-wall {
+    height: 360px;
+    margin-inline: -1.5rem;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 85%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 85%, transparent);
+  }
 }

@@ -20,7 +20,7 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 | Section | Astryx pieces (template it follows) |
 |---|---|
 | Header + mobile drawer | `AppShell` + `TopNav` (AppShell Top Nav Only) |
-| Hero | `Grid`, `Heading`, `Button`, `AspectRatio` screenshots (Side Gallery) |
+| Hero | `Grid`, `Heading`, `Button` + React Bits DriftWall of real client screenshots (Side Gallery) |
 | Selected work | `TabList` filters + `ClickableCard` grid (Classic Gallery) |
 | Free mockup offer | `Card variant="green"` |
 | Services / FAQ | `CollapsibleGroup` divided accordions |
@@ -28,6 +28,8 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 | Pricing | three `Card`s + `Badge` |
 | Contact | `TextInput`, `Selector`, `TextArea`, `Banner` (Two-column Form) |
 | Case study | two columns + sticky facts card (Course Detail) |
+
+**Hero DriftWall.** `src/components/sections/HeroWall.jsx` shows React Bits DriftWall: a tilted 3D wall of real screenshots from Blossom Landscaping and Hi-Ampere Electrical, columns drifting in opposite directions. Hovering lifts a tile into full colour; clicking opens that case study in the same tab. Tile images are small 3:2 crops in `public/projects/tiles/` (about 110 KB in total). Local change to the component: its tile links are taken out of the keyboard tab order, because the wall repeats each tile many times and the same projects are linked in “Selected work”. The wall is hidden from screen readers for the same reason.
 
 **Hero backdrop.** `HeroSpiral.jsx` loads React Bits LineSpiral after the page is idle (its own 8 KB chunk), in Matcha greens: ink lines in light mode, glowing lines in dark mode. It reacts to the cursor and clicks, is hidden from screen readers, freezes for reduced-motion visitors and is skipped where WebGL2 isn't available. Tune it in `src/components/sections/HeroSpiral.jsx`.
 
@@ -120,7 +122,7 @@ How it behaves:
 
 Any field left `null` or `[]` is hidden in production. In dev it shows an `[ADD …]` tag.
 
-Then run `python scripts/image-variants.py` (needs `pip install pillow`) so phones get smaller copies.
+To show it in the hero wall too, add a 480×312 crop to `public/projects/tiles/` and an entry in `HeroWall.jsx`. Then run `python scripts/image-variants.py` (needs `pip install pillow`) so phones get smaller copies.
 
 ---
 
@@ -162,4 +164,4 @@ See **docs/DEPLOYMENT.md** to go live, **docs/MISSING-CONTENT.md** for what to s
 
 ## Credits
 
-Astryx © Meta Platforms, MIT licence. React Bits LineSpiral, GradientASCII, AcidSquares and RotatingText © David Haz (DavidHDev/react-bits), MIT licence.
+Astryx © Meta Platforms, MIT licence. React Bits DriftWall, LineSpiral, GradientASCII, AcidSquares and RotatingText © David Haz (DavidHDev/react-bits), MIT licence.

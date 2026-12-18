@@ -31,7 +31,7 @@ export default function HeroSpiral() {
           glow={dark ? 0.5 : 0.3}
           brightness={dark ? 0.8 : 1}
           fade={0.85}
-          opacity={dark ? 0.55 : 0.5}
+          opacity={dark ? 0.3 : 0.35}
           mouseInteraction
           clickBurst
           paused={reduce}

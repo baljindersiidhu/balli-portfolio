@@ -1,7 +1,7 @@
 import { VisuallyHidden } from '@astryxdesign/core/VisuallyHidden'
 import { Button } from '@astryxdesign/core/Button'
 import { Divider } from '@astryxdesign/core/Divider'
-import { Grid, GridSpan } from '@astryxdesign/core/Grid'
+import { Grid } from '@astryxdesign/core/Grid'
 import { HStack } from '@astryxdesign/core/HStack'
 import { Section } from '@astryxdesign/core/Section'
 import { Heading, Text } from '@astryxdesign/core/Text'
@@ -10,11 +10,9 @@ import { projects } from '../../data/projects'
 import { site } from '../../data/site'
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
 import RotatingText from '../reactbits/RotatingText'
-import Media from '../ui/Media'
 import HeroSpiral from './HeroSpiral'
+import HeroWall from './HeroWall'
 
-const blossom = projects.find((p) => p.slug === 'blossom-landscaping')
-const hiAmpere = projects.find((p) => p.slug === 'hi-ampere-electrical')
 const liveClientSites = projects.filter((p) => p.kind === 'Client project' && p.status === 'live').length
 
 /** True facts only — no invented numbers. */
@@ -31,7 +29,7 @@ function Fact({ value, label }) {
   )
 }
 
-/** Astryx "Side Gallery" template: copy column beside a collage of real client screenshots. */
+/** Astryx "Side Gallery" layout: copy column beside a drifting 3D wall of real client screenshots. */
 export default function Hero() {
   const h = site.hero
   const reduce = usePrefersReducedMotion()
@@ -87,16 +85,7 @@ export default function Hero() {
             </VStack>
           </VStack>
 
-          <Grid columns={4} gap={3}>
-            <GridSpan columns={4}>
-              <Media image={blossom.coverImage} ratio={16 / 10} eager sizes="(max-width: 1024px) 100vw, 560px" />
-            </GridSpan>
-            <Media image={blossom.mobileImage} ratio={9 / 16} sizes="(max-width: 768px) 25vw, 140px" />
-            <Media image={hiAmpere.mobileImage} ratio={9 / 16} sizes="(max-width: 768px) 25vw, 140px" />
-            <GridSpan columns={2}>
-              <Media image={blossom.screenshots[0]} ratio={9 / 8} sizes="(max-width: 768px) 50vw, 280px" />
-            </GridSpan>
-          </Grid>
+          <HeroWall />
         </Grid>
       </Section>
     </VStack>
