@@ -57,6 +57,30 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 
 Changing the theme: `npx astryx theme add <name>` (e.g. `neutral`) writes `src/astryx-themes.js`; set `defaultThemeSlug` there.
 
+## Motion and effects (React Bits)
+
+All from the official React Bits registry (`<Name>-JS-CSS`), MIT licence. Each file in `src/components/reactbits/` says where it came from.
+
+| Where | Component | What it does |
+|---|---|---|
+| Whole site | ClickSpark | Small burst of sparks on every click |
+| Header | PillNav | Glass nav with hover fill and a dot for the section in view |
+| Hero | MaskedHeading, RotatingText, DriftWall, LineSpiral, StarBorder, CountUp | Photo-filled headline, rotating trades, 3D wall of real screenshots, spiral backdrop, star around the main CTA, counting “2 live” |
+| Every section title | SplitText | Words rise in from a mask on scroll |
+| Every section intro | BlurText | Intro sharpens word by word |
+| Every section body | AnimatedContent | Content glides up as it enters the screen |
+| Trust band | LogoLoop | Scrolling row of the tools the projects really use |
+| Selected work | GlareHover | Light streak across a project card on hover |
+| Free-mockup card | GradientASCII, ShinyText | Character ring round the button, light sweep over the label |
+| Why work with me | MagicBento | Six commitments in a bento grid with a cursor glow |
+| Pricing | SpotlightCard | Soft light follows the cursor across each package |
+| Contact | DotGrid | Dots lean toward the cursor; a click sends a shock wave |
+| Footer | AcidSquares | 3D tile floor |
+| Case study | TiltedCard | Cover screenshot tilts toward the cursor |
+| 404 page | DecryptedText | “Error 404” decodes itself |
+
+All of them respect “reduce motion”. Text effects keep a plain copy for screen readers and search engines. The WebGL backgrounds load after the page and pause off-screen.
+
 ## Getting started
 
 ```bash

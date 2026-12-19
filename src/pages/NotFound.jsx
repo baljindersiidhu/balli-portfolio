@@ -1,3 +1,4 @@
+import DecryptedText from '../components/reactbits/DecryptedText'
 import { Button } from '@astryxdesign/core/Button'
 import { Center } from '@astryxdesign/core/Center'
 import { HStack } from '@astryxdesign/core/HStack'
@@ -13,7 +14,8 @@ export default function NotFound() {
       <Seo title="Page not found | Balli, Web Developer" description="This page doesn’t exist." path="/404" noindex />
       <VStack gap={6} maxWidth={720} hAlign="start">
         <Text type="label" color="accent">
-          Error 404
+          {/* React Bits DecryptedText: the label decodes itself on load */}
+          <DecryptedText text="Error 404 — page not found" animateOn="view" sequential speed={40} revealDirection="start" />
         </Text>
         <Heading level={1} type="display-1">
           This page has moved — or never existed.

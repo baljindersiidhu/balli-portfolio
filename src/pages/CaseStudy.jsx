@@ -15,6 +15,7 @@ import MockupOffer from '../components/sections/MockupOffer'
 import CheckList from '../components/ui/CheckList'
 import FactList from '../components/ui/FactList'
 import Media from '../components/ui/Media'
+import TiltedCard from '../components/reactbits/TiltedCard'
 import { getProject, projects } from '../data/projects'
 import { site } from '../data/site'
 import { prettyUrl, SHOW_PLACEHOLDERS } from '../lib/utils'
@@ -135,7 +136,26 @@ export default function CaseStudy() {
           {project.coverImage ? (
             <Grid columns={{ minWidth: 0, max: 4 }} gap={6} align="end">
               <GridSpan columns={project.mobileImage ? 3 : 4}>
-                <Media image={project.coverImage} eager />
+                {/* React Bits TiltedCard: the screenshot tilts toward the cursor with a soft glare */}
+                <div className="case-tilt" style={{ aspectRatio: `${project.coverImage.width} / ${project.coverImage.height}` }}>
+                  <TiltedCard
+                    imageSrc={project.coverImage.src}
+                    altText={project.coverImage.alt}
+                    captionText=""
+                    showTooltip={false}
+                    containerHeight="100%"
+                    containerWidth="100%"
+                    imageHeight="100%"
+                    imageWidth="100%"
+                    rotateAmplitude={6}
+                    scaleOnHover={1.02}
+                    flipOnClick={false}
+                    radius={14}
+                    glare={0.35}
+                    shadow={0.4}
+                    gyroscope={false}
+                  />
+                </div>
               </GridSpan>
               {project.mobileImage && (
                 <GridSpan columns={1}>

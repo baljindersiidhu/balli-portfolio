@@ -1,3 +1,5 @@
+import DotGrid from '../reactbits/DotGrid'
+import { useColorMode } from '../../hooks/useDecor'
 import { Grid } from '@astryxdesign/core/Grid'
 import { Link } from '@astryxdesign/core/Link'
 import { Heading, Text } from '@astryxdesign/core/Text'
@@ -11,9 +13,14 @@ const steps = ['You send your details', 'I design a homepage concept', 'You deci
 
 /** Astryx "Two-column Form" template: heading and reassurance on one side, the form card on the other. */
 export default function Contact() {
+  const dark = useColorMode() === 'dark'
   const c = site.contact
   return (
-    <VStack as="section" id="contact" aria-labelledby="contact-title" paddingBlock={10} paddingInline={6} style={{ scrollMarginTop: 80 }}>
+    <VStack as="section" id="contact" aria-labelledby="contact-title" paddingBlock={10} paddingInline={6} style={{ scrollMarginTop: 80, position: 'relative', overflow: 'hidden', isolation: 'isolate' }}>
+      {/* React Bits DotGrid: dots lean toward the cursor; a click sends a shock wave */}
+      <div className="contact-dots" aria-hidden="true">
+        <DotGrid dotSize={4} gap={22} baseColor={dark ? '#2a3020' : '#dfe3c8'} activeColor={dark ? '#c0cba9' : '#5f7a1c'} proximity={130} shockRadius={260} shockStrength={4} fade={0.5} opacity={0.9} dpr={1.5} />
+      </div>
       <Grid columns={{ minWidth: 320, max: 2 }} gap={10} maxWidth={1200} style={{ marginInline: 'auto', width: '100%' }}>
         <VStack gap={6}>
           <VStack gap={3}>

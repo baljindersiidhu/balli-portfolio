@@ -1,3 +1,4 @@
+import GlareHover from '../reactbits/GlareHover'
 import { Badge } from '@astryxdesign/core/Badge'
 import { ClickableCard } from '@astryxdesign/core/ClickableCard'
 import { Grid } from '@astryxdesign/core/Grid'
@@ -14,6 +15,8 @@ import PageSection from '../ui/PageSection'
 function ProjectCard({ project }) {
   const image = project.coverImage
   return (
+    // React Bits GlareHover: a light streak sweeps across the card on hover
+    <GlareHover width="100%" height="100%" borderRadius="var(--radius-container)" glareColor="#ffffff" glareOpacity={0.35} glareSize={40} variant="streak" className="work-glare">
     <ClickableCard label={`${project.title} — read the case study`} href={`/work/${project.slug}`} padding={3} elevation="low">
       <VStack gap={3}>
         {image ? (
@@ -41,6 +44,7 @@ function ProjectCard({ project }) {
         </VStack>
       </VStack>
     </ClickableCard>
+    </GlareHover>
   )
 }
 

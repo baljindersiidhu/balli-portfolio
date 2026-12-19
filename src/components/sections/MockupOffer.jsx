@@ -1,3 +1,5 @@
+import ShinyText from '../reactbits/ShinyText'
+import { useColorMode } from '../../hooks/useDecor'
 import { Button } from '@astryxdesign/core/Button'
 import { Card } from '@astryxdesign/core/Card'
 import { Grid } from '@astryxdesign/core/Grid'
@@ -11,6 +13,7 @@ import OfferASCII from './OfferASCII'
 /** The free-mockup offer as one highlighted card — used on the home page and at the end of each case study. */
 export default function MockupOffer() {
   const o = site.mockupOffer
+  const dark = useColorMode() === 'dark'
   return (
     <VStack as="aside" aria-label={o.label}>
       <Section variant="transparent" paddingBlock={6} paddingInline={6}>
@@ -18,7 +21,10 @@ export default function MockupOffer() {
           <OfferASCII />
           <Grid columns={{ minWidth: 300, max: 2 }} gap={6} align="center" style={{ position: 'relative', minHeight: 220 }}>
             <VStack gap={2}>
-              <Text type="label">{o.label} · No payment, no obligation</Text>
+              <Text type="label">
+                {/* React Bits ShinyText: a light sweep across the label */}
+                <ShinyText text={`${o.label} · No payment, no obligation`} color="currentColor" shineColor={dark ? '#ffffff' : '#9cc23a'} speed={3} delay={1.5} />
+              </Text>
               <Heading level={2} type="display-2" id="offer-title">
                 {o.title}
               </Heading>

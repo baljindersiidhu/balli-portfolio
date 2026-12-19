@@ -1,3 +1,4 @@
+import LogoLoop from '../reactbits/LogoLoop'
 import { Grid } from '@astryxdesign/core/Grid'
 import { Section } from '@astryxdesign/core/Section'
 import { Heading, Text } from '@astryxdesign/core/Text'
@@ -11,6 +12,12 @@ import FactList from '../ui/FactList'
 const liveClientSites = projects.filter((p) => p.kind === 'Client project' && p.status === 'live' && p.liveUrl)
 
 /** Short statement plus proof: the markets, and the real client sites as links. */
+// Only tools these projects really use (from src/data/projects.js), plus Vite for this site.
+const TECH = [...new Set([...projects.flatMap((p) => p.technologies), 'Vite'])].map((t) => ({
+  node: <span className="tech-chip">{t}</span>,
+  title: t,
+}))
+
 export default function Trust() {
   return (
     <VStack as="section" aria-labelledby="trust-title">
@@ -33,6 +40,11 @@ export default function Trust() {
             ])}
           />
         </Grid>
+        {/* React Bits LogoLoop: the tools used in the projects above, scrolling past */}
+        <VStack gap={3} maxWidth={1200} width="100%" paddingBlockStart={8} style={{ marginInline: 'auto' }}>
+          <Text type="label" color="secondary">Built with</Text>
+          <LogoLoop logos={TECH} speed={40} gap={14} logoHeight={36} fadeOut pauseOnHover scaleOnHover ariaLabel="Technologies used in these projects" />
+        </VStack>
       </Section>
     </VStack>
   )

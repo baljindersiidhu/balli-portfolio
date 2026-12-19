@@ -39,3 +39,15 @@ export function hasWebGL2() {
   }
   return webgl2
 }
+
+/** Live result of a CSS media query (e.g. '(max-width: 760px)'). */
+export function useMediaQuery(query) {
+  const [match, setMatch] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const on = (e) => setMatch(e.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [query])
+  return match
+}

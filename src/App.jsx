@@ -6,6 +6,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { defaultThemeSlug, themes } from './astryx-themes'
 import AppLink from './components/layout/AppLink'
 import SiteFooter from './components/layout/SiteFooter'
+import ClickSpark from './components/reactbits/ClickSpark'
 import SiteNav from './components/layout/SiteNav'
 import { useTheme } from './hooks/useTheme'
 import { scrollToId, scrollToTop } from './lib/scroll'
@@ -47,6 +48,8 @@ export default function App() {
     <Theme theme={themes[defaultThemeSlug]} mode={mode}>
       <LinkProvider component={AppLink}>
         <ScrollManager />
+        {/* React Bits ClickSpark: a small burst of sparks wherever you click */}
+        <ClickSpark sparkColor={mode === 'dark' ? '#c0cba9' : '#5f7a1c'} sparkSize={10} sparkRadius={22} sparkCount={8} duration={450}>
         <AppShell height="auto" variant="surface" topNav={<SiteNav mode={mode} onToggleMode={toggle} />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -69,6 +72,7 @@ export default function App() {
           </Routes>
         </AppShell>
         <SiteFooter />
+        </ClickSpark>
       </LinkProvider>
     </Theme>
   )

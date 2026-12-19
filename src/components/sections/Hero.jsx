@@ -12,6 +12,9 @@ import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
 import RotatingText from '../reactbits/RotatingText'
 import HeroSpiral from './HeroSpiral'
 import HeroWall from './HeroWall'
+import StarBorder from '../reactbits/StarBorder'
+import CountUp from '../reactbits/CountUp'
+import AppLink from '../layout/AppLink'
 import MaskedHeading from '../reactbits/MaskedHeading'
 import { useColorMode } from '../../hooks/useDecor'
 
@@ -104,14 +107,30 @@ export default function Hero() {
             </VStack>
 
             <HStack gap={3} vAlign="center" wrap="wrap">
-              <Button label={h.primaryCta.label} variant="primary" size="lg" href={`/${h.primaryCta.href}`} />
+              {/* React Bits StarBorder: a star travels round the main call to action */}
+              <StarBorder
+                as={AppLink}
+                href={`/${h.primaryCta.href}`}
+                className="hero-cta"
+                theme={dark ? 'dark' : 'light'}
+                color={dark ? '#e3ebc8' : '#9cc23a'}
+                backgroundColor={dark ? '#c0cba9' : '#3e481d'}
+                textColor={dark ? '#1a1d14' : '#ffffff'}
+                borderColor="transparent"
+                radius={999}
+                thickness={2}
+                duration={4}
+                glow={0.7}
+              >
+                {h.primaryCta.label}
+              </StarBorder>
               <Button label={h.secondaryCta.label} variant="secondary" size="lg" href={`/${h.secondaryCta.href}`} />
             </HStack>
 
             <VStack gap={4}>
               <Divider />
               <HStack gap={6} wrap="wrap">
-                <Fact value={`${liveClientSites} live`} label="client websites in Canada" />
+                <Fact value={<><CountUp to={liveClientSites} from={0} duration={1.6} /> live</>} label="client websites in Canada" />
                 <Fact value="Free" label="homepage mockup first" />
                 <Fact value="CA · US · AU" label="clients welcome" />
               </HStack>

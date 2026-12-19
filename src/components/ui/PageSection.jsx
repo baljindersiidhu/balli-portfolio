@@ -1,6 +1,10 @@
+import { VisuallyHidden } from '@astryxdesign/core/VisuallyHidden'
 import { Section } from '@astryxdesign/core/Section'
 import { Text, Heading } from '@astryxdesign/core/Text'
 import { VStack } from '@astryxdesign/core/VStack'
+import AnimatedContent from '../reactbits/AnimatedContent'
+import BlurText from '../reactbits/BlurText'
+import SplitText from '../reactbits/SplitText'
 
 /**
  * One page region: an anchorable <section> holding an Astryx Section capped at
@@ -20,16 +24,22 @@ export default function PageSection({ id, eyebrow, title, intro, variant = 'tran
                 </Text>
               )}
               <Heading level={2} type="display-2" id={headingId}>
-                {title}
+                {/* React Bits SplitText: words rise in from a mask when the section scrolls into view */}
+                <VisuallyHidden>{title}</VisuallyHidden>
+                <span aria-hidden="true">
+                  <SplitText tag="span" text={title} splitType="words" effect="rise" mask delay={60} duration={1} textAlign={align === 'center' ? 'center' : 'left'} rootMargin="-60px" />
+                </span>
               </Heading>
               {intro && (
-                <Text type="large" color="secondary" weight="normal">
-                  {intro}
-                </Text>
+                /* React Bits BlurText: the intro sharpens word by word */
+                <BlurText text={intro} animateBy="words" direction="top" delay={40} stepDuration={0.3} className="page-intro" />
               )}
             </VStack>
           )}
-          {children}
+          {/* React Bits AnimatedContent: the section body glides up as it enters the viewport */}
+          <AnimatedContent distance={48} duration={0.9} ease="power3.out" threshold={0.12}>
+            {children}
+          </AnimatedContent>
         </VStack>
       </Section>
     </VStack>

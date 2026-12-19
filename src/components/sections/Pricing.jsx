@@ -1,6 +1,7 @@
+import SpotlightCard from '../reactbits/SpotlightCard'
+import { useColorMode } from '../../hooks/useDecor'
 import { Badge } from '@astryxdesign/core/Badge'
 import { Button } from '@astryxdesign/core/Button'
-import { Card } from '@astryxdesign/core/Card'
 import { Divider } from '@astryxdesign/core/Divider'
 import { Grid } from '@astryxdesign/core/Grid'
 import { Heading, Text } from '@astryxdesign/core/Text'
@@ -15,12 +16,14 @@ import PageSection from '../ui/PageSection'
 const choose = (pkg) => window.dispatchEvent(new CustomEvent('balli:choose-package', { detail: `${pkg.name} package` }))
 
 export default function Pricing() {
+  const dark = useColorMode() === 'dark'
   return (
     <PageSection id="pricing" eyebrow="Pricing" title="Clear packages. A fixed quote before you pay." intro={pricing.note} variant="muted">
       <VStack gap={6}>
         <Grid columns={{ minWidth: 280, max: 3 }} gap={6}>
           {pricing.packages.map((pkg) => (
-            <Card key={pkg.id} padding={6} elevation={pkg.highlighted ? 'med' : 'none'}>
+            // React Bits SpotlightCard: a soft light follows the cursor across the card
+            <SpotlightCard key={pkg.id} theme={dark ? 'dark' : 'light'} spotlightColor={dark ? 'rgba(192, 203, 169, 0.28)' : 'rgba(95, 122, 28, 0.22)'} className={`pricing-card${pkg.highlighted ? ' is-featured' : ''}`}>
               <VStack gap={4} height="100%">
                 <VStack gap={2} hAlign="start">
                   <Badge label={pkg.highlighted ? 'Recommended' : `Package ${pricing.packages.indexOf(pkg) + 1}`} variant={pkg.highlighted ? 'green' : undefined} />
@@ -43,7 +46,7 @@ export default function Pricing() {
                   <Button label={pkg.cta} variant={pkg.highlighted ? 'primary' : 'secondary'} href="/#contact" onClick={() => choose(pkg)} />
                 </VStack>
               </VStack>
-            </Card>
+            </SpotlightCard>
           ))}
         </Grid>
         <Text type="supporting" color="secondary">
