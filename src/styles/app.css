@@ -140,3 +140,18 @@ footer { background: var(--color-background-muted); }
   color: var(--color-text-primary);
   font-optical-sizing: auto;
 }
+
+/* Header with React Bits PillNav: floats over the page as glass bubbles. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 12px clamp(12px, 3vw, 24px);
+  font-family: var(--font-family-body, inherit);
+  pointer-events: none; /* only the bubbles take clicks, not the empty strip */
+}
+.site-header__nav,
+.site-header__actions { pointer-events: auto; }
+.site-header__nav { flex: 1 1 auto; min-width: 0; display: flex; }
+.site-header .pill-nav__mark svg { color: currentColor; }
+.site-header__actions { flex: none; }

@@ -19,7 +19,7 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 
 | Section | Astryx pieces (template it follows) |
 |---|---|
-| Header + mobile drawer | `AppShell` + `TopNav` (AppShell Top Nav Only) |
+| Header | React Bits **PillNav** (glass logo bubble + section links, sliding dot for the section in view, folds into its own menu on phones) + Astryx `Button`s for the theme switch and CTA |
 | Hero | React Bits MaskedHeading headline + DriftWall of real client screenshots, Astryx `Grid`/`Button` (Side Gallery) |
 | Selected work | `TabList` filters + `ClickableCard` grid (Classic Gallery) |
 | Free mockup offer | `Card variant="green"` |
@@ -28,6 +28,8 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 | Pricing | three `Card`s + `Badge` |
 | Contact | `TextInput`, `Selector`, `TextArea`, `Banner` (Two-column Form) |
 | Case study | two columns + sticky facts card (Course Detail) |
+
+**Header.** `src/components/layout/SiteNav.jsx` uses React Bits PillNav. Its links render through `AppLink`, so they scroll smoothly on the home page and go home first from a case study. The dot follows the section in view (`useActiveSection`). On narrow screens the links fold into PillNav’s own menu.
 
 **Hero headline.** The headline is React Bits **MaskedHeading** (needs `gsap`): real photos from the Blossom Landscaping site (`public/hero/heading-texture.webp`) show through the letters, drift slowly and follow the mouse, with an outline so every letter stays readable. The real `<h1>` holds the same sentence as plain text for search engines and screen readers; the masked letters next to it are decoration (`aria-hidden`), because the effect splits text into SVG letters that would otherwise read as “Ibuildwebsites…”.
 
@@ -132,7 +134,7 @@ To show it in the hero wall too, add a 480×312 crop to `public/projects/tiles/`
 
 **Theme.** A tiny inline script in `index.html` sets the colour scheme before first paint: saved choice → system preference. `useTheme` toggles it, saves to `localStorage` (`balli-theme`) and passes `mode` to Astryx's `<Theme>`; it follows live system changes until the visitor picks a mode.
 
-**Links.** Every Astryx `Link`, `Button`, `TopNavItem` and `ClickableCard` renders through `AppLink` (via `LinkProvider`): `/#section` scrolls on the home page (or goes home first), `/route` uses React Router, anything else is a normal link.
+**Links.** Every Astryx `Link`, `Button` and `ClickableCard`, and the PillNav links, render through `AppLink` (via `LinkProvider`): `/#section` scrolls on the home page (or goes home first), `/route` uses React Router, anything else is a normal link.
 
 **Scrolling.** Native smooth scroll. `scrollToId()` moves focus to the target section for keyboard and screen-reader users; links in the mobile drawer wait for it to close first.
 
@@ -166,4 +168,4 @@ See **docs/DEPLOYMENT.md** to go live, **docs/MISSING-CONTENT.md** for what to s
 
 ## Credits
 
-Astryx © Meta Platforms, MIT licence. React Bits MaskedHeading, DriftWall, LineSpiral, GradientASCII, AcidSquares and RotatingText © David Haz (DavidHDev/react-bits), MIT licence.
+Astryx © Meta Platforms, MIT licence. React Bits PillNav, MaskedHeading, DriftWall, LineSpiral, GradientASCII, AcidSquares and RotatingText © David Haz (DavidHDev/react-bits), MIT licence.
