@@ -83,7 +83,31 @@
    320
   ],
   [
+   "/projects/hi-ampere-electrical/cover-w640.webp",
+   640
+  ],
+  [
    "/projects/hi-ampere-electrical/cover.webp",
+   955
+  ]
+ ],
+ "/projects/hi-ampere-electrical/services.webp": [
+  [
+   "/projects/hi-ampere-electrical/services-w320.webp",
+   320
+  ],
+  [
+   "/projects/hi-ampere-electrical/services.webp",
+   800
+  ]
+ ],
+ "/projects/hi-ampere-electrical/why.webp": [
+  [
+   "/projects/hi-ampere-electrical/why-w320.webp",
+   320
+  ],
+  [
+   "/projects/hi-ampere-electrical/why.webp",
    800
   ]
  ],
@@ -94,7 +118,27 @@
   ],
   [
    "/projects/hi-ampere-electrical/mobile.webp",
-   585
+   405
+  ]
+ ],
+ "/projects/hi-ampere-electrical/gallery.webp": [
+  [
+   "/projects/hi-ampere-electrical/gallery-w320.webp",
+   320
+  ],
+  [
+   "/projects/hi-ampere-electrical/gallery.webp",
+   800
+  ]
+ ],
+ "/projects/hi-ampere-electrical/before-after.webp": [
+  [
+   "/projects/hi-ampere-electrical/before-after-w320.webp",
+   320
+  ],
+  [
+   "/projects/hi-ampere-electrical/before-after.webp",
+   800
   ]
  ]
 }

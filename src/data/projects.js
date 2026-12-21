@@ -94,7 +94,9 @@ export const projects = [
     // Features visible on the live site (hiampere.ca).
     features: [
       '24/7 emergency banner with click-to-call',
+      'Rotating hero headline and live “open now” status bar',
       'Sticky call bar on mobile and WhatsApp button',
+      'Interactive services panel with one-click quote requests',
       'Project gallery with category filters',
       'Before / after comparison',
       'Testimonials, service areas and FAQ sections',
@@ -103,9 +105,14 @@ export const projects = [
     technologies: ['React', 'Tailwind CSS'],
     result: 'Live in production for a paying client.',
     verifiedOutcome: null, // [ADD VERIFIED RESULT]
-    coverImage: { src: '/projects/hi-ampere-electrical/cover.webp', width: 800, height: 500, alt: 'Hi-Ampere Electrical homepage on desktop — “Licensed & trusted electrical services”' },
-    mobileImage: { src: '/projects/hi-ampere-electrical/mobile.webp', width: 585, height: 1266, alt: 'Hi-Ampere Electrical homepage on a phone' },
-    screenshots: [],
+    coverImage: { src: '/projects/hi-ampere-electrical/cover.webp', width: 955, height: 597, alt: 'Hi-Ampere Electrical homepage on desktop — “Licensed electricians for EV chargers” with a live dispatch card' },
+    mobileImage: { src: '/projects/hi-ampere-electrical/mobile.webp', width: 405, height: 878, alt: 'Hi-Ampere Electrical homepage on a phone, with a sticky “Call now · 24/7 emergency” bar' },
+    screenshots: [
+      { src: '/projects/hi-ampere-electrical/services.webp', width: 800, height: 500, alt: 'Interactive services panel listing eight electrical services, with Emergency Electrical Repairs selected', caption: 'Interactive services panel' },
+      { src: '/projects/hi-ampere-electrical/why.webp', width: 800, height: 500, alt: 'Dark “Licensed people, honest prices” section with six reason cards', caption: 'Why Hi-Ampere' },
+      { src: '/projects/hi-ampere-electrical/before-after.webp', width: 800, height: 500, alt: 'Before / after slider comparing an outdated electrical panel with a modern 200A breaker panel', caption: 'Before / after slider' },
+      { src: '/projects/hi-ampere-electrical/gallery.webp', width: 800, height: 500, alt: 'Recent projects gallery with Residential, Commercial, Lighting and Emergency filters', caption: 'Project gallery with filters' },
+    ],
   },
   {
     id: 3,

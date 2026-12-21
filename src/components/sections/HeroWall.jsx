@@ -12,10 +12,10 @@ const ITEMS = [
   tile('blossom-landscaping', 'before-after', 'Blossom Landscaping — before / after slider'),
   tile('blossom-landscaping', 'services', 'Blossom Landscaping — services'),
   tile('hi-ampere-electrical', 'mobile', 'Hi-Ampere Electrical — mobile'),
-  tile('blossom-landscaping', 'detail-headline', 'Blossom Landscaping — headline'),
+  tile('hi-ampere-electrical', 'services', 'Hi-Ampere Electrical — services'),
   tile('blossom-landscaping', 'mobile', 'Blossom Landscaping — mobile'),
-  tile('blossom-landscaping', 'process', 'Blossom Landscaping — process'),
-  tile('blossom-landscaping', 'detail-cta', 'Blossom Landscaping — calls to action'),
+  tile('hi-ampere-electrical', 'before-after', 'Hi-Ampere Electrical — before / after slider'),
+  tile('hi-ampere-electrical', 'gallery', 'Hi-Ampere Electrical — project gallery'),
 ]
 
 function useNarrow(query = '(max-width: 760px)') {

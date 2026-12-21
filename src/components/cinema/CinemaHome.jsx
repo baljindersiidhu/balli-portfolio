@@ -11,8 +11,8 @@ const HEADLINE = ['I build websites', 'that help local businesses', 'win more cu
 const featured = projects.slice(0, 3)
 const TILES = [
   'blossom-landscaping-cover', 'hi-ampere-electrical-cover', 'blossom-landscaping-before-after',
-  'blossom-landscaping-services', 'hi-ampere-electrical-mobile', 'blossom-landscaping-detail-headline',
-  'blossom-landscaping-mobile', 'blossom-landscaping-process', 'blossom-landscaping-detail-cta',
+  'blossom-landscaping-services', 'hi-ampere-electrical-mobile', 'hi-ampere-electrical-services',
+  'blossom-landscaping-mobile', 'hi-ampere-electrical-before-after', 'hi-ampere-electrical-gallery',
 ].map((n) => `/projects/tiles/${n}.webp`)
 
 /** Title lines split into masked rows for the line-by-line reveal. */
