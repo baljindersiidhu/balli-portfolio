@@ -876,6 +876,7 @@ export async function createCinema({ canvas, root, mode, reduce, assets, onProgr
       atlasTex.dispose()
       renderer.dispose()
       renderer.forceContextLoss?.()
+      canvas.remove() // this engine owned its canvas
     },
   }
 }

@@ -37,7 +37,7 @@ const Lines = ({ as: Tag = 'h2', lines, className = '' }) => (
  */
 export default function CinemaHome({ children, onFail }) {
   const root = useRef(null)
-  const canvas = useRef(null)
+  const host = useRef(null)
   const engine = useRef(null)
   const mode = useColorMode()
   const modeRef = useRef(mode)
@@ -53,9 +53,17 @@ export default function CinemaHome({ children, onFail }) {
     let alive = true
     let instance = null
     import('../../cinema/engine')
-      .then(({ createCinema }) =>
-        createCinema({
-          canvas: canvas.current,
+      .then(({ createCinema }) => {
+        // React StrictMode (dev) runs this effect twice; skip the cancelled run
+        // so two engines never share — and fight over — one WebGL context.
+        if (!alive) return null
+        // each engine draws on its own fresh canvas, removed again on destroy
+        const canvas = document.createElement('canvas')
+        canvas.className = 'cinema-canvas'
+        canvas.setAttribute('aria-hidden', 'true')
+        host.current.appendChild(canvas)
+        return createCinema({
+          canvas,
           root: root.current,
           mode: modeRef.current,
           reduce: false,
@@ -64,9 +72,13 @@ export default function CinemaHome({ children, onFail }) {
             shots: featured.map((p) => ({ title: p.title, kind: p.kind, cover: p.coverImage, mobileImage: p.mobileImage })),
           },
           onProgress: (f) => alive && setProgress(f),
-        }),
-      )
+        }).catch((err) => {
+          canvas.remove()
+          throw err
+        })
+      })
       .then((inst) => {
+        if (!inst) return
         if (!alive) {
           inst.destroy()
           return
@@ -99,7 +111,7 @@ export default function CinemaHome({ children, onFail }) {
         </div>
       </div>
 
-      <canvas ref={canvas} className="cinema-canvas" aria-hidden="true" />
+      <div ref={host} className="cinema-canvas-host" aria-hidden="true" />
 
       {/* What the film says, for screen readers and search engines */}
       <VisuallyHidden>
