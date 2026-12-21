@@ -200,6 +200,32 @@ footer { background: var(--color-background-muted); }
 }
 .case-tilt { width: 100%; }
 
+/* ---- Contact: sky video backdrop ---- */
+.sky-video { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #cfe0ee; }
+.sky-video img, .sky-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+/* Fades the video into the page above and below, and keeps the heading side readable. */
+.sky-video__wash {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, var(--color-background-surface) 0%, transparent 16%, transparent 80%, var(--color-background-surface) 100%),
+    linear-gradient(to right, color-mix(in srgb, var(--color-background-surface) 72%, transparent) 0%, color-mix(in srgb, var(--color-background-surface) 35%, transparent) 50%, transparent 75%);
+}
+html[data-mode='dark'] .sky-video img, html[data-mode='dark'] .sky-video video { filter: brightness(0.55) saturate(0.8); }
+html[data-mode='dark'] .sky-video__wash {
+  background:
+    linear-gradient(to bottom, var(--color-background-surface) 0%, transparent 16%, transparent 80%, var(--color-background-surface) 100%),
+    linear-gradient(to right, color-mix(in srgb, var(--color-background-surface) 80%, transparent) 0%, color-mix(in srgb, var(--color-background-surface) 45%, transparent) 55%, transparent 80%);
+}
+@media (max-width: 760px) {
+  /* the section is very tall on phones: keep the video to its top part so it isn't blown up */
+  .sky-video { bottom: auto; height: min(100%, 95svh); }
+  .sky-video img, .sky-video video { object-position: 50% 45%; }
+  .sky-video__wash {
+    background:
+      linear-gradient(to bottom, var(--color-background-surface) 0%, color-mix(in srgb, var(--color-background-surface) 55%, transparent) 20%, color-mix(in srgb, var(--color-background-surface) 35%, transparent) 60%, var(--color-background-surface) 100%);
+  }
+}
+
 /* ---- Motion borrowed from the "burst" brief ---- */
 /* Theme switch: the new theme is revealed as a circle (see lib/motion.js floodFrom). */
 ::view-transition-old(root),
