@@ -12,7 +12,7 @@ const featured = projects.slice(0, 3)
 const TILES = [
   'blossom-landscaping-cover', 'hi-ampere-electrical-cover', 'blossom-landscaping-before-after',
   'blossom-landscaping-services', 'hi-ampere-electrical-mobile', 'hi-ampere-electrical-services',
-  'blossom-landscaping-mobile', 'hi-ampere-electrical-before-after', 'hi-ampere-electrical-gallery',
+  'smartseat-cover', 'hi-ampere-electrical-before-after', 'smartseat-seat-timeline',
 ].map((n) => `/projects/tiles/${n}.webp`)
 
 /** Title lines split into masked rows for the line-by-line reveal. */

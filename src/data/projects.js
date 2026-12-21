@@ -115,6 +115,62 @@ export const projects = [
     ],
   },
   {
+    id: 4,
+    slug: 'smartseat',
+    title: 'SmartSeat',
+    category: 'Web app',
+    kind: 'Personal project',
+    location: null,
+    year: null,
+    featured: true,
+    status: 'live',
+    liveUrl: 'https://smartseat-app.onrender.com',
+    githubUrl: 'https://github.com/baljindersiidhu/SmartSeat',
+    shortDescription:
+      'A full-stack bus booking platform that sells each seat by the stretch, so one seat can carry several passengers on the same trip.',
+    background:
+      'A full-stack project built around a problem seen while booking intercity bus tickets in India, with passenger, bus operator and platform admin roles.',
+    problem:
+      'When a passenger gets off at Ludhiana, their seat rides empty to Amritsar, because normal booking sites sell a seat for the whole route. That wastes capacity on every multi-stop route.',
+    goals: [
+      'Sell one physical seat to several passengers whose journeys do not overlap',
+      'Never double-book a seat, even when many people click it at the same moment',
+      'Offer a seat-change plan when no single seat is free for the whole journey',
+      'Give operators a dashboard that shows the revenue earned from resold stretches',
+    ],
+    solution:
+      'Journeys are modelled as half-open segment ranges, so a seat is a timeline rather than a yes/no flag. A Spring Boot API runs the allocation engine and booking flow, and a React app shows live seat maps by stretch.',
+    designDecisions:
+      'The allocation engine is plain Java with no framework code, so it can be unit tested on its own. The backend is a modular monolith (auth, routes, trips, booking, payment, operator, admin), and payments sit behind one interface so a mock gateway and Razorpay can be swapped by configuration.',
+    implementation: [
+      'BitSet per seat: checking whether a seat is free on a stretch takes O(segments)',
+      'Greedy farthest-reach seat-change plan, which uses the minimum number of seat changes',
+      'Trip row locked with SELECT … FOR UPDATE while holding a seat; the losing request gets 409 Conflict',
+      '10-minute seat holds that expire through a scheduled job',
+      'Live seat updates over WebSocket (STOMP), sent only after the transaction commits',
+      'JWT auth with role-based access for passengers, operators and admins',
+      'E-ticket emails with QR codes, sent asynchronously after commit',
+    ],
+    features: [
+      'Search by stretch, with fares charged per kilometre travelled',
+      'Live seat map that frees seats at stops along the way',
+      'Seat-change plan when no seat is free end to end',
+      'Mock and Razorpay payments',
+      'Operator dashboard with segment-resale revenue',
+      'Admin panel for operators, stops and routes',
+    ],
+    technologies: ['React', 'Redux Toolkit', 'Tailwind CSS', 'Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'WebSocket', 'Docker'],
+    result:
+      'Live demo on Render with a Neon PostgreSQL database. A JUnit test sends 20 simultaneous holds for one seat in CI (exactly one wins), and a k6 load test races 200+ users for one seat with zero double bookings.',
+    verifiedOutcome: null,
+    coverImage: { src: '/projects/smartseat/cover.webp', width: 943, height: 589, alt: 'SmartSeat homepage — “Book the stretch you ride.” with a bus search form over an illustrated Punjab highway' },
+    mobileImage: { src: '/projects/smartseat/mobile.webp', width: 405, height: 878, alt: 'SmartSeat homepage and bus search form on a phone' },
+    screenshots: [
+      { src: '/projects/smartseat/seat-timeline.webp', width: 800, height: 500, alt: 'Diagram of seat 14 sold to three passengers on non-overlapping stretches between Chandigarh and Amritsar', caption: 'One seat, three passengers' },
+      { src: '/projects/smartseat/routes.webp', width: 800, height: 500, alt: 'Popular routes grid with photo cards for Chandigarh to Amritsar, Delhi to Amritsar, Pathankot and Bathinda', caption: 'Popular routes' },
+    ],
+  },
+  {
     id: 3,
     slug: 'shop-with-balli',
     title: 'Shop With Balli',

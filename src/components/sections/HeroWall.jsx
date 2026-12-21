@@ -13,9 +13,9 @@ const ITEMS = [
   tile('blossom-landscaping', 'services', 'Blossom Landscaping — services'),
   tile('hi-ampere-electrical', 'mobile', 'Hi-Ampere Electrical — mobile'),
   tile('hi-ampere-electrical', 'services', 'Hi-Ampere Electrical — services'),
-  tile('blossom-landscaping', 'mobile', 'Blossom Landscaping — mobile'),
+  tile('smartseat', 'cover', 'SmartSeat — homepage'),
   tile('hi-ampere-electrical', 'before-after', 'Hi-Ampere Electrical — before / after slider'),
-  tile('hi-ampere-electrical', 'gallery', 'Hi-Ampere Electrical — project gallery'),
+  tile('smartseat', 'seat-timeline', 'SmartSeat — one seat, three passengers'),
 ]
 
 function useNarrow(query = '(max-width: 760px)') {
