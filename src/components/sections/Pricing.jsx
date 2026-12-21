@@ -10,6 +10,7 @@ import { VStack } from '@astryxdesign/core/VStack'
 import { pricing } from '../../data/pricing'
 import { site } from '../../data/site'
 import { SHOW_PLACEHOLDERS } from '../../lib/utils'
+import BgVideo from '../ui/BgVideo'
 import CheckList from '../ui/CheckList'
 import PageSection from '../ui/PageSection'
 
@@ -19,7 +20,7 @@ const choose = (pkg) => window.dispatchEvent(new CustomEvent('balli:choose-packa
 export default function Pricing() {
   const dark = useColorMode() === 'dark'
   return (
-    <PageSection id="pricing" eyebrow="Pricing" title="Clear packages. A fixed quote before you pay." intro={pricing.note} variant="muted">
+    <PageSection id="pricing" eyebrow="Pricing" title="Clear packages. A fixed quote before you pay." intro={pricing.note} variant="muted" backdrop={<BgVideo src="/media/silk.mp4" poster="/media/silk-poster.webp" variant="silk" />}>
       <VStack gap={6}>
         <Grid columns={{ minWidth: 280, max: 3 }} gap={6}>
           {pricing.packages.map((pkg) => (

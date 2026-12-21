@@ -1,4 +1,4 @@
-import SkyVideo from '../ui/SkyVideo'
+import BgVideo from '../ui/BgVideo'
 import { Grid } from '@astryxdesign/core/Grid'
 import { Link } from '@astryxdesign/core/Link'
 import { Heading, Text } from '@astryxdesign/core/Text'
@@ -16,7 +16,7 @@ export default function Contact() {
   return (
     <VStack as="section" id="contact" aria-labelledby="contact-title" paddingBlock={10} paddingInline={6} style={{ scrollMarginTop: 80, position: 'relative', overflow: 'hidden', isolation: 'isolate' }}>
       {/* Looping sky video: skyscrapers rising through the clouds */}
-      <SkyVideo />
+      <BgVideo src="/media/clouds.mp4" poster="/media/clouds-poster.webp" variant="sky" />
       <Grid columns={{ minWidth: 320, max: 2 }} gap={10} maxWidth={1200} style={{ marginInline: 'auto', width: '100%' }}>
         <VStack gap={6}>
           <VStack gap={3}>

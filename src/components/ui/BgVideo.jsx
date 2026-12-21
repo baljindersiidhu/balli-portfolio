@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
-const SRC = '/media/clouds.mp4'
-const POSTER = '/media/clouds-poster.webp'
-
 /**
- * Full-bleed looping background video (skyscrapers rising through clouds).
+ * Full-bleed looping background video for a section (decorative).
  * - Loads only when the section is about to scroll into view, and pauses off screen.
  * - Reduced motion or data saver: shows the still poster instead of playing.
- * - Decorative only: hidden from assistive tech, muted, no controls.
+ * - Hidden from assistive tech, muted, no controls.
+ * `variant` picks the colour wash in app.css (.bg-video--sky, .bg-video--silk).
  */
-export default function SkyVideo() {
+export default function BgVideo({ src, poster, variant }) {
   const wrap = useRef(null)
   const video = useRef(null)
   const [load, setLoad] = useState(false)
@@ -37,13 +35,13 @@ export default function SkyVideo() {
   }, [still])
 
   return (
-    <div ref={wrap} className="sky-video" aria-hidden="true">
+    <div ref={wrap} className={`bg-video${variant ? ` bg-video--${variant}` : ''}`} aria-hidden="true">
       {still || !load ? (
-        <img src={POSTER} alt="" loading="lazy" decoding="async" />
+        <img src={poster} alt="" loading="lazy" decoding="async" />
       ) : (
-        <video ref={video} src={SRC} poster={POSTER} autoPlay muted loop playsInline preload="auto" disablePictureInPicture />
+        <video ref={video} src={src} poster={poster} autoPlay muted loop playsInline preload="auto" disablePictureInPicture />
       )}
-      <div className="sky-video__wash" />
+      <div className="bg-video__wash" />
     </div>
   )
 }
