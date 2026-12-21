@@ -9,6 +9,7 @@ import { contactNav, navigation } from '../../data/navigation'
 import { site } from '../../data/site'
 import { SHOW_PLACEHOLDERS } from '../../lib/utils'
 import FooterFloor from './FooterFloor'
+import SquashText from '../ui/SquashText'
 
 const YEAR = new Date().getFullYear()
 
@@ -25,7 +26,7 @@ export default function SiteFooter() {
         <Grid columns={{ minWidth: 220, max: 3 }} gap={8}>
           <VStack gap={2}>
             <Heading level={2} type="display-3">
-              {site.brand}
+              <SquashText text={site.brand} />
             </Heading>
             <Text color="secondary">{site.footer.blurb}</Text>
           </VStack>

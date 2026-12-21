@@ -81,6 +81,16 @@ All from the official React Bits registry (`<Name>-JS-CSS`), MIT licence. Each f
 
 All of them respect “reduce motion”. Text effects keep a plain copy for screen readers and search engines. The WebGL backgrounds load after the page and pause off-screen.
 
+### Motion system (`src/lib/motion.js`, `src/hooks/useHeroMotion.js`)
+
+Ideas adapted from a GSAP “burst” product-hero brief:
+
+- **Theme flood.** Switching light/dark reveals the new theme as a circle growing out of the theme button (View Transitions API; instant where unsupported or with reduced motion).
+- **Hero burst-in.** The screenshot wall opens as a circle from its bottom-right corner while scaling .86 → 1; the label, intro, rotating line, buttons and facts rise in with a .06 s stagger. The photo-filled headline waits for its font, then wipes in.
+- **Pointer parallax.** Hero layers drift by depth (wall 6, spiral 14, headline −5, eased 0.06 per frame) using the CSS `translate` property so they never fight GSAP. Mouse and trackpad only.
+- **Fly-to-target.** Choosing a pricing package lobs a “… package” chip into the header’s Free mockup pill, which bounces (`elastic.out`), while the form below is pre-filled.
+- **Letter squash.** The footer wordmark’s letters squash and spring back under the pointer.
+
 ## Getting started
 
 ```bash

@@ -1,3 +1,4 @@
+import { flyChip } from '../../lib/motion'
 import SpotlightCard from '../reactbits/SpotlightCard'
 import { useColorMode } from '../../hooks/useDecor'
 import { Badge } from '@astryxdesign/core/Badge'
@@ -43,7 +44,11 @@ export default function Pricing() {
                 </VStack>
                 <CheckList items={pkg.features} />
                 <VStack hAlign="stretch" style={{ marginTop: 'auto' }}>
-                  <Button label={pkg.cta} variant={pkg.highlighted ? 'primary' : 'secondary'} href="/#contact" onClick={() => choose(pkg)} />
+                  <Button label={pkg.cta} variant={pkg.highlighted ? 'primary' : 'secondary'} href="/#contact" onClick={(e) => {
+                    choose(pkg)
+                    // the package "lands" in the header's Free mockup pill
+                    flyChip(e?.currentTarget, `${pkg.name} package`, document.querySelector('.site-header__actions a[href="/#contact"]'))
+                  }} />
                 </VStack>
               </VStack>
             </SpotlightCard>

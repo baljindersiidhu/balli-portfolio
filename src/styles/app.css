@@ -199,3 +199,30 @@ footer { background: var(--color-background-muted); }
   z-index: -1;
 }
 .case-tilt { width: 100%; }
+
+/* ---- Motion borrowed from the "burst" brief ---- */
+/* Theme switch: the new theme is revealed as a circle (see lib/motion.js floodFrom). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) { z-index: 1; }
+/* Chip lobbed from a pricing button into the header pill. */
+.fly-chip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-background-surface);
+  font: 600 14px/1 var(--font-family-body, sans-serif);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+}
+/* Footer wordmark: letters squash under the pointer. */
+.squash-text { display: inline-flex; }
+.squash-text__ch { display: inline-block; transform-origin: 50% 100%; cursor: default; }
