@@ -701,11 +701,27 @@ export async function createCinema({ canvas, root, mode, reduce, assets, onProgr
       start: i === 0 ? 'top top' : 'top bottom',
       end: i === chapters.length - 1 ? 'bottom bottom' : 'bottom top',
       onUpdate: (self) => gsap.to(s, { p: self.progress, duration: reduce ? 0 : 1.2, ease: 'power3.out', overwrite: true }),
-      onToggle: (self) => layers[i] && gsap.set(layers[i], { autoAlpha: self.isActive ? 1 : 0 }),
     })
     triggers.push(st)
   })
-  if (layers[0]) gsap.set(layers[0], { autoAlpha: 1 })
+  // Each chapter's text layer is shown while the scroll position is inside that chapter.
+  // Worked out from the position every frame (not from toggle callbacks), so fast flicks,
+  // jumps and the iPhone's bounce above the top can never leave the hero text switched off.
+  const chapterTriggers = triggers.slice()
+  const shown = layers.map(() => null)
+  const syncLayers = () => {
+    const y = window.scrollY
+    layers.forEach((layer, i) => {
+      const st = chapterTriggers[i]
+      if (!st) return
+      const on = (i === 0 || y >= st.start) && y < st.end
+      if (on !== shown[i]) {
+        shown[i] = on
+        gsap.set(layer, { autoAlpha: on ? 1 : 0 })
+      }
+    })
+  }
+  syncLayers()
   transitions.forEach((t, i) => {
     const to = chapters[t.b]
     triggers.push(
@@ -757,7 +773,13 @@ export async function createCinema({ canvas, root, mode, reduce, assets, onProgr
     e.pointerMoved = true
   }
   window.addEventListener('pointermove', onMove, { passive: true })
+  // Phones resize the viewport whenever the address bar shows or hides; only a width
+  // change (rotation, window resize) needs ScrollTrigger to re-measure the page.
+  ScrollTrigger.config({ ignoreMobileResize: true })
+  let lastW = window.innerWidth
   const onResize = () => {
+    const widthChanged = window.innerWidth !== lastW
+    lastW = window.innerWidth
     e.w = window.innerWidth
     e.h = window.innerHeight
     renderer.setSize(e.w, e.h, false)
@@ -766,7 +788,7 @@ export async function createCinema({ canvas, root, mode, reduce, assets, onProgr
     scenes.forEach((s) => s.resize())
     compRT.setSize(e.w * e.dpr, e.h * e.dpr)
     placeMag()
-    ScrollTrigger.refresh()
+    if (widthChanged) ScrollTrigger.refresh()
   }
   window.addEventListener('resize', onResize)
   placeMag()
@@ -781,6 +803,7 @@ export async function createCinema({ canvas, root, mode, reduce, assets, onProgr
     const now = performance.now()
     const dt = Math.min((now - last) / 1000, 0.1)
     last = now
+    syncLayers()
     if (covered || document.hidden) return
     const nd = dt / 0.016
     e.time += dt
