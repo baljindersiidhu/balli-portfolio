@@ -38,7 +38,6 @@ export default function App() {
   const { mode, toggle } = useTheme()
 
   useEffect(() => {
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     const warm = () => import('./pages/CaseStudy')
     const id = window.requestIdleCallback ? window.requestIdleCallback(warm) : window.setTimeout(warm, 300)
     return () => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : clearTimeout(id))
