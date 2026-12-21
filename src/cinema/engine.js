@@ -73,16 +73,16 @@ function points(U, n, fn, opts) {
 }
 
 /** A "screen": an image on a rounded rectangle that fades into the fog with distance. */
-function screenMaterial(U, tex, { radius = 0.04, aspect = 1.6 } = {}) {
+function screenMaterial(U, tex, { radius = 0.04, aspect = 1.6, uv = [1, 1, 0, 0] } = {}) {
   return new THREE.ShaderMaterial({
     transparent: true,
     side: THREE.DoubleSide,
-    uniforms: { tMap: { value: tex }, uFog: U.fog, uRadius: { value: radius }, uAspect: { value: aspect }, uNear: { value: 1.2 }, uFar: { value: 46 }, uLift: { value: 0 } },
+    uniforms: { tMap: { value: tex }, uFog: U.fog, uRadius: { value: radius }, uAspect: { value: aspect }, uNear: { value: 1.2 }, uFar: { value: 46 }, uLift: { value: 0 }, uUv: { value: new THREE.Vector4(...uv) } },
     vertexShader: 'varying vec2 vUv;varying float vDepth;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}',
-    fragmentShader: `uniform sampler2D tMap;uniform vec3 uFog;uniform float uRadius,uAspect,uNear,uFar,uLift;varying vec2 vUv;varying float vDepth;
+    fragmentShader: `uniform sampler2D tMap;uniform vec3 uFog;uniform float uRadius,uAspect,uNear,uFar,uLift;uniform vec4 uUv;varying vec2 vUv;varying float vDepth;
       float rbox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
       void main(){vec2 p=(vUv-.5)*vec2(uAspect,1.);float d=rbox(p,vec2(uAspect*.5,.5),uRadius);
-      float a=1.-smoothstep(-.004,.004,d);vec3 c=texture2D(tMap,vUv).rgb*(1.+uLift);
+      float a=1.-smoothstep(-.004,.004,d);vec3 c=texture2D(tMap,vUv*uUv.xy+uUv.zw).rgb*(1.+uLift);
       float f=smoothstep(uFar*.45,uFar,vDepth);c=mix(c,uFog,f*.9);a*=smoothstep(uNear*.4,uNear,vDepth);
       gl_FragColor=vec4(c,a);}`,
   })
@@ -375,13 +375,12 @@ class Outro extends Scene {
     sc.add(points(U, engine.mobile ? 900 : 2200, () => ({ p: [rr(-14, 14), rr(-10, 10), rr(-20, 6)], s: rr(0.04, 0.12), r: [rnd(), rnd(), 10] }), { opacity: 0.5, fall: 0.25 }))
     this.cards = []
     for (let i = 0; i < 7; i++) {
-      const tex = atlas.texture.clone()
-      tex.needsUpdate = true
+      // one atlas cell per card (the shader samples a sub-rectangle of the shared atlas)
       const cell = i % atlas.cells
-      tex.repeat.set(1 / atlas.cols, 1 / atlas.rows)
-      tex.offset.set((cell % atlas.cols) / atlas.cols, 1 - (Math.floor(cell / atlas.cols) + 1) / atlas.rows)
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.56), screenMaterial(U, tex, { aspect: 1.54, radius: 0.06 }))
-      m.position.set(rr(-8, 8), rr(-4, 4), rr(-14, -4))
+      const uv = [1 / atlas.cols, 1 / atlas.rows, (cell % atlas.cols) / atlas.cols, 1 - (Math.floor(cell / atlas.cols) + 1) / atlas.rows]
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.56), screenMaterial(U, atlas.texture, { aspect: 1.54, radius: 0.06, uv }))
+      // upper half only: the closing text sits in the lower half of the screen
+      m.position.set(rr(-9, 9), rr(0.6, 4.6), rr(-14, -4))
       m.rotation.set(rr(-0.2, 0.2), rr(-0.5, 0.5), rr(-0.15, 0.15))
       sc.add(m)
       this.cards.push({ m, base: m.position.clone(), ph: rnd() * 6.28 })
@@ -714,7 +713,8 @@ export async function createCinema({ canvas, root, mode, reduce, assets, onProgr
     layers.forEach((layer, i) => {
       const st = chapterTriggers[i]
       if (!st) return
-      const on = (i === 0 || y >= st.start) && y < st.end
+      // the first layer stays on above the top; the last stays on until the content sheet covers it
+      const on = (i === 0 || y >= st.start) && (i === layers.length - 1 || y < st.end)
       if (on !== shown[i]) {
         shown[i] = on
         gsap.set(layer, { autoAlpha: on ? 1 : 0 })

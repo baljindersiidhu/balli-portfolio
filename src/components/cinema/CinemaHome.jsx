@@ -155,7 +155,7 @@ export default function CinemaHome({ children, onFail }) {
             </div>
           </div>
         </div>
-        <div className="cb cb-bottom" data-block data-chapter="0" data-at="0.62" data-in="0.2" data-hold="0.06" data-out="0.14">
+        <div className="cb cb-bottom" data-block data-chapter="0" data-at="0.62" data-in="0.3" data-hold="0.06" data-out="0.24">
           <div className="cb-scrim" />
           <Lines lines={['Websites for landscapers,', 'electricians, cafés', 'and local shops.']} />
           <p className="cb-p">{site.hero.intro}</p>
@@ -169,9 +169,9 @@ export default function CinemaHome({ children, onFail }) {
             className={`cb ${i % 2 ? 'cb-left' : 'cb-right'}`}
             data-block
             data-chapter="1"
-            data-at={[0.25, 0.46, 0.66][i]}
+            data-at={[0.2, 0.44, 0.66][i]}
             data-in="0.08"
-            data-hold="0.05"
+            data-hold={i === 2 ? 0.12 : 0.08}
             data-out="0.07"
           >
           <div className="cb-scrim" />
@@ -196,7 +196,7 @@ export default function CinemaHome({ children, onFail }) {
       </div>
 
       <div className="cinema-layer" data-layer aria-hidden="true">
-        <div className="cb cb-top" data-block data-chapter="2" data-at="0.16" data-in="0.14" data-hold="0.06" data-out="0.1">
+        <div className="cb cb-top" data-block data-chapter="2" data-at="0.12" data-in="0.12" data-hold="0.1" data-out="0.1">
           <div className="cb-scrim" />
           <div className="cb-k">{site.about.label}</div>
           <Lines lines={['One developer.', 'Fully accountable.']} />
@@ -209,7 +209,7 @@ export default function CinemaHome({ children, onFail }) {
             data-block
             data-chapter="2"
             data-at={[0.42, 0.64][gi]}
-            data-in="0.1"
+            data-in="0.12"
             data-hold="0.05"
             data-out="0.08"
           >
@@ -243,6 +243,23 @@ export default function CinemaHome({ children, onFail }) {
           </svg>
           <div className="mag-label">
             Your homepage <span>1 : 1 mockup</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="cinema-layer" data-layer aria-hidden="true">
+        <div className="cb cb-outro" data-block data-chapter="3" data-at="0.74" data-in="0.1" data-hold="1" data-out="0.1">
+          <div className="cb-scrim" />
+          <div className="cb-k">Your turn</div>
+          <Lines lines={['Your business', 'could be next.']} />
+          <p className="cb-p">{site.mockupOffer.body}</p>
+          <div className="cb-btns">
+            <AppLink href="/#contact" className="cb-btn cb-btn--solid" tabIndex={-1}>
+              Get a free homepage mockup
+            </AppLink>
+            <AppLink href="/#projects" className="cb-btn" tabIndex={-1}>
+              See all projects
+            </AppLink>
           </div>
         </div>
       </div>
