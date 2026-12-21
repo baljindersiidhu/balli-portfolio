@@ -5,6 +5,7 @@ import { Text } from '@astryxdesign/core/Text'
 import { VStack } from '@astryxdesign/core/VStack'
 import { services } from '../../data/services'
 import CheckList from '../ui/CheckList'
+import BgVideo from '../ui/BgVideo'
 import PageSection from '../ui/PageSection'
 
 /** Services as a divided accordion (Astryx CollapsibleGroup); several can be open to compare. */
@@ -15,6 +16,7 @@ export default function Services() {
       eyebrow="Services"
       title="What I can build for you."
       intro="Four ways to work together. Not sure which you need? The free homepage mockup is the easiest place to start."
+      backdrop={<BgVideo src="/media/meadow.mp4" poster="/media/meadow-poster.webp" variant="meadow" />}
     >
       <CollapsibleGroup type="multiple" hasDividers defaultValue={[services[0].id]}>
         {services.map((s) => (

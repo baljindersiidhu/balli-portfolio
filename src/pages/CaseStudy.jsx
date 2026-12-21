@@ -4,7 +4,7 @@ import { Button } from '@astryxdesign/core/Button'
 import { Card } from '@astryxdesign/core/Card'
 import { ClickableCard } from '@astryxdesign/core/ClickableCard'
 import { Divider } from '@astryxdesign/core/Divider'
-import { Grid, GridSpan } from '@astryxdesign/core/Grid'
+import { Grid } from '@astryxdesign/core/Grid'
 import { HStack } from '@astryxdesign/core/HStack'
 import { Link } from '@astryxdesign/core/Link'
 import { Heading, Text } from '@astryxdesign/core/Text'
@@ -134,8 +134,8 @@ export default function CaseStudy() {
 
           {/* Real screenshots: desktop + phone */}
           {project.coverImage ? (
-            <Grid columns={{ minWidth: 0, max: 4 }} gap={6} align="end">
-              <GridSpan columns={project.mobileImage ? 3 : 4}>
+            <div className={`case-shots${project.mobileImage ? '' : ' case-shots--single'}`}>
+              <div>
                 {/* React Bits TiltedCard: the screenshot tilts toward the cursor with a soft glare */}
                 <div className="case-tilt" style={{ aspectRatio: `${project.coverImage.width} / ${project.coverImage.height}` }}>
                   <TiltedCard
@@ -156,20 +156,20 @@ export default function CaseStudy() {
                     gyroscope={false}
                   />
                 </div>
-              </GridSpan>
+              </div>
               {project.mobileImage && (
-                <GridSpan columns={1}>
+                <div className="case-shots__phone">
                   <Media image={project.mobileImage} eager />
-                </GridSpan>
+                </div>
               )}
-            </Grid>
+            </div>
           ) : (
             <Missing label={`SCREENSHOTS /public/projects/${project.slug}/cover.webp`} />
           )}
 
-          {/* Two columns: chapters + sticky facts rail (Astryx course-detail layout) */}
-          <Grid columns={{ minWidth: 0, max: 3 }} gap={10}>
-            <GridSpan columns={2}>
+          {/* Two columns on desktop: chapters + sticky facts rail. One column on phones. */}
+          <div className="case-body">
+            <div className="case-body__main">
               <VStack gap={10}>
                 {chapters.map(([k, title, render, ph], idx) => (
                   <Chapter key={k} n={idx + 1} title={title} value={project[k]} missing={ph}>
@@ -194,8 +194,8 @@ export default function CaseStudy() {
                   </Chapter>
                 ))}
               </VStack>
-            </GridSpan>
-            <VStack gap={4} style={{ position: 'sticky', top: 96, alignSelf: 'start' }}>
+            </div>
+            <VStack gap={4} className="case-body__facts">
               <Card padding={6}>
                 <FactList title="Project facts" rows={meta.map(([k, v, ph]) => [k, has(v) ? (typeof v === 'string' ? <Text weight="semibold">{v}</Text> : v) : <Missing label={ph} />])} />
               </Card>
@@ -210,7 +210,7 @@ export default function CaseStudy() {
                 </VStack>
               </Card>
             </VStack>
-          </Grid>
+          </div>
 
           {/* Gallery */}
           {has(project.screenshots) ? (
