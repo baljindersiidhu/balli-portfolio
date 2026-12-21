@@ -14,7 +14,7 @@ export const site = {
   url: (
     import.meta.env?.VITE_SITE_URL ||
     (typeof process !== 'undefined' && process.env?.VITE_SITE_URL) ||
-    'https://example.com'
+    'https://balli-portfolio.vercel.app'
   ).replace(/\/$/, ''),
 
   social: {
