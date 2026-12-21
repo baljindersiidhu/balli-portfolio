@@ -20,7 +20,7 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 | Section | Astryx pieces (template it follows) |
 |---|---|
 | Header | React Bits **PillNav** (glass logo bubble + section links, sliding dot for the section in view, folds into its own menu on phones) + Astryx `Button`s for the theme switch and CTA |
-| Hero | React Bits MaskedHeading headline + DriftWall of real client screenshots, Astryx `Grid`/`Button` (Side Gallery) |
+| Hero | Cinematic 3D film (see below). Fallback hero: React Bits MaskedHeading + DriftWall of real client screenshots |
 | Selected work | `TabList` filters + `ClickableCard` grid (Classic Gallery) |
 | Free mockup offer | `Card variant="green"` |
 | Services / FAQ | `CollapsibleGroup` divided accordions |
@@ -56,6 +56,27 @@ Rules followed (from `AGENTS.md`, written by `npx astryx init`):
 | Images | `scripts/image-variants.py` makes 320/640/960 px copies; `Media` serves them with `srcset` |
 
 Changing the theme: `npx astryx theme add <name>` (e.g. `neutral`) writes `src/astryx-themes.js`; set `defaultThemeSlug` there.
+
+## Cinematic home (`src/cinema/engine.js`, `src/components/cinema/`)
+
+The home page is a scroll-driven 3D film, inspired by the “Northline Migration” reference (techniques only — no code, models or images from it are used). One fixed three.js canvas, four scenes, each with its own camera and render target, scrubbed by scroll (GSAP ScrollTrigger + Lenis smooth scroll):
+
+| Chapter | Scene | Text on screen |
+|---|---|---|
+| 1 · 260vh | **Vortex** — 220 real client screenshots orbit like a flock; the camera rises into the light | Headline + CTAs, then “Websites for landscapers…” |
+| 2 · 520vh | **Work flight** — the camera flies past each project as a large floating screen (desktop + phone shots) | One caption per project with case-study / live-site links |
+| 3 · 480vh | **Blueprint** — the camera sinks through wireframe page layouts | Why work with me (six points) → “It starts with a free mockup” |
+| 4 · 140vh | **Outro** — calm drift behind the content | — |
+
+Transitions between scenes: soft circle reveal (1→2), tilted line wipe (2→3), magnifier zoom with ripple (3→4, with the ring UI). The final pass adds a cursor fluid ripple, chromatic aberration, vignette and grain. Light and dark themes have their own palettes.
+
+After the film, the regular page (tools band, all projects with filters, services, process, pricing, FAQ, contact) slides up over it as a sheet; the canvas stops rendering once covered.
+
+- **Loader:** a ring fills while screenshots load; the camera then pushes in and the headline grows (scroll unlocks after ~1.8 s).
+- **Fallback:** with “reduce motion”, without WebGL2, or if the engine fails to load, the home page is the standard layout with the regular hero.
+- **Accessibility/SEO:** the film’s words are also in a visually hidden summary (the real `<h1>` and `<h2>`s); its on-screen copies are decoration, and every link is also in the header or the content below.
+- **Tuning:** scene layout, counts and colours are at the top of each scene class in `engine.js`; chapter lengths and caption timing (`data-at`, `data-in`, `data-hold`, `data-out`) are in `CinemaHome.jsx`.
+- **Cost:** three.js + the engine load as a separate ~154 KB (gzipped) chunk on the home page only.
 
 ## Motion and effects (React Bits)
 

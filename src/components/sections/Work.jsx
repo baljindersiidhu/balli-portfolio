@@ -49,16 +49,16 @@ function ProjectCard({ project }) {
 }
 
 /** Astryx "Classic Gallery" template: intro, filter tabs, and a reflowing grid of project cards. */
-export default function Work() {
+export default function Work({ id = 'work', eyebrow = 'Selected work', title = 'Real websites for real businesses.' }) {
   const [filter, setFilter] = useState('All')
   const visible = filter === 'All' ? projects : projects.filter((p) => p.category === filter)
   const count = (c) => (c === 'All' ? projects.length : projects.filter((p) => p.category === c).length)
 
   return (
     <PageSection
-      id="work"
-      eyebrow="Selected work"
-      title="Real websites for real businesses."
+      id={id}
+      eyebrow={eyebrow}
+      title={title}
       intro="Live client websites and projects I’ve built — each with a short case study: the problem, what I built, and where it stands today."
     >
       <VStack gap={6}>

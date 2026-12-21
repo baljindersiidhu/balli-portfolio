@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import { useLocation } from 'react-router-dom'
 import { hasWebGL2, useColorMode, useIdle } from '../../hooks/useDecor'
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
 
@@ -15,7 +16,9 @@ export default function FooterFloor() {
   const mode = useColorMode()
   const idle = useIdle(3000)
   const reduce = usePrefersReducedMotion()
-  if (!idle || !hasWebGL2()) return null
+  // the cinematic home already runs a full-screen WebGL film; one canvas is enough there
+  const onHome = useLocation().pathname === '/'
+  if (!idle || !hasWebGL2() || (onHome && !reduce)) return null
   const dark = mode === 'dark'
   const small = window.innerWidth < 760
   return (
